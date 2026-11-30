@@ -16,6 +16,8 @@ Lavorare nell’[admin Aruba](https://www.fisarcastellidijesi.it/anteprima/wp-ad
 
 Titolo della pagina già H1: nel corpo iniziare con H2, H3 per sottosezioni. Eventi, Corsi e Articoli usano nel canvas font e scala del frontend, ma riepiloghi, quote e calendari sono generati dai campi. La **Breve descrizione** nel metabox è il Riassunto nativo; non duplicarla nel testo.
 
+Gli slug nuovi o modificati di Eventi, Corsi, Articoli e Pagine usano lettere ASCII minuscole, numeri e trattini singoli: `pranzo-di-natale-della-delegazione`. Gli accenti vengono traslitterati (`caffè` → `caffe`), emoji e altri simboli eliminati; i titoli conservano invece tutti i caratteri originali. Se non rimangono parole utilizzabili, viene scelto un nome generico del tipo di contenuto. WordPress aggiunge un suffisso numerico in caso di URL già occupato. La regola opera al salvataggio, anche per le bozze: un titolo o testo aggiornato non modifica uno slug già esistente. Per cambiare un URL storico occorre modificare esplicitamente lo slug e verificare il vecchio collegamento; WordPress conserva la cronologia per i contenuti non gerarchici pubblicati. Nessuna riscrittura automatica degli URL esistenti, dei media o delle tassonomie.
+
 ## Ricostruzione e importazione dei contenuti storici dai social
 
 Queste regole si applicano alla selezione e al caricamento di eventi, racconti, servizi e altri articoli storici. Le sezioni successive spiegano come gestirli nell’editor.

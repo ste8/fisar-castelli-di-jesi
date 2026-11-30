@@ -61,6 +61,8 @@ Il test `hero-collage.test.cjs` verifica ingresso e sostituzione delle foto nati
 
 Eseguire lint PHP/JS dei file effettivamente cambiati. Dopo modifiche frontend controllare Home e pagine coinvolte a desktop/tablet/mobile: immagini/font caricati, nessun overflow, CTA complete, focus, tastiera, movimento ridotto e fallback senza JS se pertinente. Per modifiche ai dati confrontare ciò che deve restare invariato; non inviare moduli newsletter o iscrizioni senza richiesta.
 
+`eval-file /tmp/fisar-tests/content-slugs.test.php`, con lo stesso comando WP-CLI locale dei test sotto, verifica gli slug ASCII di Eventi, Corsi, Articoli e Pagine: accenti, emoji, slug manuali codificati, collisioni dopo la normalizzazione, bozze/pubblicazione, REST e conservazione degli URL storici durante salvataggi ordinari. Verifica anche la cronologia nativa del vecchio slug dopo una modifica esplicita. Crea e rimuove soltanto fixture locali; non eseguire su Aruba.
+
 I test del carosello sono unitari senza dipendenze: timer, breakpoint, focus, tastiera, visibilità e preferenza di movimento ridotto. Non sostituiscono una verifica browser. Uno screenshot da solo non dimostra la pausa o il cambio automatico.
 
 Il test d’integrazione del ritrovo Eventi usa WordPress locale e crea/rimuove soltanto eventi di prova dedicati:

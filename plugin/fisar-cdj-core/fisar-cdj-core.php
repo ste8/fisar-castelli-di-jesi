@@ -2,7 +2,7 @@
 /**
  * Plugin Name: FISAR Castelli di Jesi — Core
  * Description: Contenuti, campi, relazioni e logiche di dominio del sito FISAR Castelli di Jesi.
- * Version: 1.3.84
+ * Version: 1.3.85
  * Requires at least: 6.7
  * Requires PHP: 8.1
  * Author: FISAR Castelli di Jesi
@@ -13,7 +13,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FISAR_CDJ_CORE_VERSION', '1.3.84' );
+define( 'FISAR_CDJ_CORE_VERSION', '1.3.85' );
 define( 'FISAR_CDJ_CORE_FILE', __FILE__ );
 define( 'FISAR_CDJ_CORE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'FISAR_CDJ_CORE_URL', plugin_dir_url( __FILE__ ) );
@@ -26,6 +26,7 @@ require_once FISAR_CDJ_CORE_DIR . 'src/class-meta-boxes.php';
 require_once FISAR_CDJ_CORE_DIR . 'src/class-demo-content.php';
 require_once FISAR_CDJ_CORE_DIR . 'src/functions.php';
 require_once FISAR_CDJ_CORE_DIR . 'src/class-course-titles.php';
+require_once FISAR_CDJ_CORE_DIR . 'src/class-content-slugs.php';
 require_once FISAR_CDJ_CORE_DIR . 'src/class-event-whatsapp-message.php';
 require_once FISAR_CDJ_CORE_DIR . 'src/class-event-reports.php';
 require_once FISAR_CDJ_CORE_DIR . 'src/class-archive-filters.php';
@@ -47,6 +48,7 @@ function fisar_cdj_core_boot(): void {
 	Fisar_CDJ_Editor_Metadata::init();
 	Fisar_CDJ_Meta_Boxes::init();
 	Fisar_CDJ_Course_Titles::init();
+	Fisar_CDJ_Content_Slugs::init();
 	Fisar_CDJ_Event_WhatsApp_Message::init();
 	Fisar_CDJ_Event_Reports::init();
 	Fisar_CDJ_Archive_Filters::init();
