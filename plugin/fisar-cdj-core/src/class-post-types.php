@@ -76,6 +76,7 @@ final class Fisar_CDJ_Post_Types {
 			'_fisar_event_participation'         => 'string',
 			'_fisar_event_is_free'               => 'boolean',
 			'_fisar_event_member_price'          => 'string',
+			'_fisar_event_member_price_companions' => 'boolean',
 			'_fisar_event_non_member_price'      => 'string',
 			'_fisar_event_fee_note'              => 'string',
 			'_fisar_event_fee_options'           => 'array',
@@ -179,7 +180,7 @@ final class Fisar_CDJ_Post_Types {
 				if ( '_fisar_course_title_mode' === $key ) {
 					return fisar_cdj_sanitize_course_title_mode( $value );
 				}
-				if ( in_array( $key, array( '_fisar_event_online_access_public', '_fisar_event_unlisted', '_fisar_course_unlisted', '_fisar_post_unlisted' ), true ) ) {
+				if ( in_array( $key, array( '_fisar_event_member_price_companions', '_fisar_event_online_access_public', '_fisar_event_unlisted', '_fisar_course_unlisted', '_fisar_post_unlisted' ), true ) ) {
 					return in_array( $value, array( true, 1, '1' ), true );
 				}
 				if ( in_array( $key, array( '_fisar_event_booking_status', '_fisar_course_booking_status' ), true ) ) {

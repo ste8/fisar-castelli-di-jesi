@@ -238,17 +238,19 @@ final class Fisar_CDJ_Meta_Boxes {
 			'Chi può partecipare',
 			array(
 				'all'                   => 'Aperto a tutti',
-				'members'               => 'Solo soci',
-				'members_and_companions'=> 'Soci e accompagnatori',
+				'members'               => 'Solo soci FISAR',
+				'members_and_companions'=> 'Soci FISAR e accompagnatori',
 			)
 		);
 		self::checkbox( $post->ID, '_fisar_event_is_free', 'Evento gratuito', 'Nasconde le quote e attiva il copy dedicato.' );
 		$fee_help = 'Inserisci un importo senza valuta, per esempio “25”: il simbolo € verrà aggiunto automaticamente. Oppure un testo breve, come “Da 25 €” o “Offerta libera”.';
 		echo '<div class="fisar-conditional" data-hide-when-checked="_fisar_event_is_free">';
 		echo '<div class="fisar-admin-grid fisar-admin-grid--2">';
-		self::input( $post->ID, '_fisar_event_member_price', 'Quota soci', 'text', $fee_help );
+		self::input( $post->ID, '_fisar_event_member_price', 'Quota soci FISAR', 'text', $fee_help );
 		self::input( $post->ID, '_fisar_event_non_member_price', 'Quota non soci', 'text', $fee_help );
 		echo '</div>';
+		echo '<input type="hidden" name="_fisar_event_member_price_companions_present" value="1">';
+		self::checkbox( $post->ID, '_fisar_event_member_price_companions', 'Quota soci FISAR valida anche per gli accompagnatori' );
 		self::render_event_fee_options( $post->ID );
 		echo '</div>';
 		self::checkbox( $post->ID, '_fisar_event_limited_seats', 'Mostra avviso posti limitati', 'Non viene memorizzato il numero di posti.' );
@@ -278,7 +280,7 @@ final class Fisar_CDJ_Meta_Boxes {
 		<input type="hidden" name="_fisar_event_fees_present" value="1">
 		<div class="fisar-field">
 			<label for="_fisar_event_fee_note"><strong>Nota generale sulle quote</strong></label>
-			<p class="description" id="fisar-event-fee-note-help">Facoltativa. Spiega cosa comprendono le quote, per esempio “Le quote soci e non soci comprendono il menu con abbinamento vini”.</p>
+			<p class="description" id="fisar-event-fee-note-help">Facoltativa. Spiega cosa comprendono le quote, per esempio “Le quote soci FISAR e non soci comprendono il menu con abbinamento vini”.</p>
 			<textarea class="widefat" id="_fisar_event_fee_note" name="_fisar_event_fee_note" rows="3" aria-describedby="fisar-event-fee-note-help"><?php echo esc_textarea( is_string( $note ) ? $note : '' ); ?></textarea>
 		</div>
 		<h3>Altre opzioni di partecipazione</h3>
@@ -497,6 +499,9 @@ final class Fisar_CDJ_Meta_Boxes {
 			update_post_meta( $post_id, '_fisar_event_online_access_public', '1' === ( $_POST['_fisar_event_online_access_public'] ?? '' ) );
 		}
 		self::save_boolean_fields( $post_id, self::EVENT_BOOLEAN_FIELDS );
+		if ( isset( $_POST['_fisar_event_member_price_companions_present'] ) ) {
+			update_post_meta( $post_id, '_fisar_event_member_price_companions', '1' === ( $_POST['_fisar_event_member_price_companions'] ?? '' ) );
+		}
 		self::save_rich_fields( $post_id, array( '_fisar_event_registration_notes' ) );
 		if ( isset( $_POST['_fisar_event_fees_present'] ) ) {
 			$options = fisar_cdj_sanitize_event_fee_options( wp_unslash( $_POST['_fisar_event_fee_options'] ?? array() ) );

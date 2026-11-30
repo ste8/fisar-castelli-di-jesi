@@ -63,6 +63,8 @@ Eseguire lint PHP/JS dei file effettivamente cambiati. Dopo modifiche frontend c
 
 `eval-file /tmp/fisar-tests/content-slugs.test.php`, con lo stesso comando WP-CLI locale dei test sotto, verifica gli slug ASCII di Eventi, Corsi, Articoli e Pagine: accenti, emoji, slug manuali codificati, collisioni dopo la normalizzazione, bozze/pubblicazione, REST e conservazione degli URL storici durante salvataggi ordinari. Verifica anche la cronologia nativa del vecchio slug dopo una modifica esplicita. Crea e rimuove soltanto fixture locali; non eseguire su Aruba.
 
+`eval-file /tmp/fisar-tests/event-fees.test.php` verifica l’opzione della quota Soci FISAR estesa agli accompagnatori: autorizzazioni e nonce, attivazione/disattivazione, conservazione con editor precedenti, input malformati e corrispondenza delle etichette nel frontend e in WhatsApp. Prezzi e accesso all’evento restano indipendenti; gratuità e contenuto originale sono preservati. La fixture viene rimossa; `fixtures` la conserva per il collaudo visivo, poi va rimossa usando l’ID restituito. Non eseguire su Aruba.
+
 I test del carosello sono unitari senza dipendenze: timer, breakpoint, focus, tastiera, visibilità e preferenza di movimento ridotto. Non sostituiscono una verifica browser. Uno screenshot da solo non dimostra la pausa o il cambio automatico.
 
 Il test d’integrazione del ritrovo Eventi usa WordPress locale e crea/rimuove soltanto eventi di prova dedicati:

@@ -134,7 +134,7 @@ final class Fisar_CDJ_Event_WhatsApp_Message {
 			if ( $fees['free'] ) {
 				$lines[] = 'Ingresso gratuito.';
 			} else {
-				foreach ( array( 'member' => 'Soci FISAR', 'nonmember' => 'Non soci' ) as $key => $label ) {
+				foreach ( array( 'member' => $fees['member_label'], 'nonmember' => 'Non soci' ) as $key => $label ) {
 					if ( '' !== $fees[ $key ] ) { $lines[] = '- ' . $label . ': ' . self::amount( $fees[ $key ] ); }
 				}
 				foreach ( $fees['options'] as $option ) {

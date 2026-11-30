@@ -90,7 +90,7 @@ Il link di partecipazione online è nascosto per default. Attivare **Mostra le i
 ### Partecipazione e quote
 
 - Selezionare gratuità e necessità di prenotazione separatamente: un evento gratuito può richiederla.
-- Quote Soci/Non soci facoltative. Altre opzioni tramite **Aggiungi quota**: etichetta, importo/testo breve e nota facoltativa. Per quota unica si possono lasciare vuote le prime due e usare una riga personalizzata.
+- Quote Soci FISAR/Non soci facoltative. Se la stessa quota si applica anche agli accompagnatori, selezionare **Quota soci FISAR valida anche per gli accompagnatori**: sito e messaggio WhatsApp mostreranno “Soci FISAR e accompagnatori”. La casella riguarda il prezzo; **Chi può partecipare** resta la scelta per l’accesso all’evento. Gli eventi già presenti mantengono le condizioni precedenti finché non viene selezionata esplicitamente. Altre opzioni tramite **Aggiungi quota**: etichetta, importo/testo breve e nota facoltativa. Per quota unica si possono lasciare vuote le prime due e usare una riga personalizzata.
 - Un numero come `25` mostra `25 €`; testi come `Da 25 €` o `Offerta libera` restano testi. Per supplementi specificare chiaramente il significato e la valuta, per esempio `+10 €`. Nessuna somma automatica.
 - Righe senza etichetta o importo ignorate; `0` valido. Una nota generale chiarisce condizioni comuni. Gratuito nasconde quote e note senza cancellarle.
 

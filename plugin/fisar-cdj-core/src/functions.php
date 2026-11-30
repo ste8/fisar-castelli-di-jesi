@@ -300,6 +300,7 @@ function fisar_cdj_get_event_fees( int $event_id ): array {
 	$fees    = array(
 		'free'      => $is_free,
 		'member'    => $is_free ? '' : (string) get_post_meta( $event_id, '_fisar_event_member_price', true ),
+		'member_label' => get_post_meta( $event_id, '_fisar_event_member_price_companions', true ) ? 'Soci FISAR e accompagnatori' : 'Soci FISAR',
 		'nonmember' => $is_free ? '' : (string) get_post_meta( $event_id, '_fisar_event_non_member_price', true ),
 		'options'   => $is_free ? array() : fisar_cdj_sanitize_event_fee_options( get_post_meta( $event_id, '_fisar_event_fee_options', true ) ),
 		'note'      => ! $is_free && is_string( $note ) ? sanitize_textarea_field( $note ) : '',

@@ -25,7 +25,7 @@ $ongoing       = count( $event_dates ) === 1 && $event_dates[0]['start'] < fisar
 $reports       = class_exists( 'Fisar_CDJ_Event_Reports' ) ? Fisar_CDJ_Event_Reports::for_event( $event_id ) : array();
 $meeting       = function_exists( 'fisar_cdj_get_event_meeting' ) ? fisar_cdj_get_event_meeting( $event_id ) : array( 'has_details' => false );
 
-$participation_labels = array( 'all' => 'Aperto a tutti', 'members' => 'Riservato ai soci', 'members_and_companions' => 'Soci e accompagnatori' );
+$participation_labels = array( 'all' => 'Aperto a tutti', 'members' => 'Riservato ai soci FISAR', 'members_and_companions' => 'Soci FISAR e accompagnatori' );
 $schedule = array_filter( array( 'Accoglienza' => $welcome_time, 'Inizio' => $start_time, 'Fine' => $end_time ) );
 $city_label = $city ? trim( $city . ( $province ? ' (' . $province . ')' : '' ) ) : '';
 $has_location = $venue || $address || $city_label || $maps_url || in_array( $mode, array( 'online', 'hybrid' ), true );
