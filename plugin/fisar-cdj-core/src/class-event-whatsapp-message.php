@@ -106,6 +106,8 @@ final class Fisar_CDJ_Event_WhatsApp_Message {
 			if ( preg_match( '/^(?:[01]\d|2[0-3]):[0-5]\d$/', $meta( $key ) ) ) { $times[] = $label . ' ' . $meta( $key ); }
 		}
 		if ( $times ) { $info[] = '🕒 ' . implode( ' · ', $times ); }
+		$schedule_note = self::plain( $meta( 'schedule_note' ) );
+		if ( '' !== $schedule_note ) { $info[] = $schedule_note; }
 		$mode = $meta( 'mode' );
 		if ( 'online' !== $mode ) {
 			$place = self::place( $meta( 'venue' ), $meta( 'address' ), fisar_cdj_format_city( $meta( 'city' ), $meta( 'province' ) ) );

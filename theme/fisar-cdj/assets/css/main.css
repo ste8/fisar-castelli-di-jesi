@@ -2821,6 +2821,11 @@ blockquote {
 	gap: .5rem;
 }
 
+:is(.single-event, .single-course) .event-schedule-block {
+	display: block;
+	min-width: 0;
+}
+
 :is(.single-event, .single-course) .event-schedule {
 	display: grid;
 	grid-template-columns: none;
@@ -2831,6 +2836,7 @@ blockquote {
 }
 
 /* Exclude the nested time groups from the definition-list row styling. */
+:is(.single-event, .single-course) .details-list .event-schedule-block,
 :is(.single-event, .single-course) .details-list .event-schedule,
 :is(.single-event, .single-course) .details-list .event-schedule__item {
 	padding: 0;
@@ -2858,6 +2864,19 @@ blockquote {
 	font-variant-numeric: tabular-nums;
 	line-height: 1.4;
 	white-space: nowrap;
+}
+
+.single-event .event-schedule__note {
+	margin: .5rem 0 0;
+	color: inherit;
+	font-size: inherit;
+	line-height: inherit;
+	white-space: pre-line;
+	overflow-wrap: anywhere;
+}
+
+.single-event .event-schedule__note:first-child {
+	margin-top: 0;
 }
 
 :is(.single-event, .single-course) .event-location {

@@ -9,6 +9,7 @@ $date_label    = count( $event_dates ) > 1 ? 'Date' : 'Data';
 $welcome_time  = (string) get_post_meta( $event_id, '_fisar_event_welcome_time', true );
 $start_time    = (string) get_post_meta( $event_id, '_fisar_event_start_time', true );
 $end_time      = (string) get_post_meta( $event_id, '_fisar_event_end_time', true );
+$schedule_note = trim( (string) get_post_meta( $event_id, '_fisar_event_schedule_note', true ) );
 $mode          = (string) get_post_meta( $event_id, '_fisar_event_mode', true );
 $venue         = (string) get_post_meta( $event_id, '_fisar_event_venue', true );
 $address       = (string) get_post_meta( $event_id, '_fisar_event_address', true );
@@ -64,8 +65,8 @@ if ( $deadline['waiting_list'] ) {
 						<?php if ( $meeting['has_details'] ) : ?>
 							<li><strong>Ritrovo</strong><?php get_template_part( 'template-parts/event-meeting', null, array( 'meeting' => $meeting ) ); ?></li>
 						<?php endif; ?>
-						<?php if ( $schedule ) : ?>
-							<li class="event-schedule-row"><strong><?php echo $meeting['has_details'] ? 'Orario evento' : 'Orario'; ?></strong><?php get_template_part( 'template-parts/event-schedule', null, array( 'schedule' => $schedule ) ); ?></li>
+						<?php if ( $schedule || $schedule_note ) : ?>
+							<li class="event-schedule-row"><strong><?php echo $meeting['has_details'] ? 'Orario evento' : 'Orario'; ?></strong><?php get_template_part( 'template-parts/event-schedule', null, array( 'schedule' => $schedule, 'note' => $schedule_note ) ); ?></li>
 						<?php endif; ?>
 						<?php if ( $has_location ) : ?>
 							<li>
@@ -111,7 +112,7 @@ if ( $deadline['waiting_list'] ) {
 					<dl class="details-list">
 						<div><dt><?php echo $date_label; ?></dt><dd><?php get_template_part( 'template-parts/event-calendar', null, array( 'event_id' => $event_id ) ); ?></dd></div>
 						<?php if ( $meeting['has_details'] ) : ?><div><dt>Ritrovo</dt><dd><?php get_template_part( 'template-parts/event-meeting', null, array( 'meeting' => $meeting ) ); ?></dd></div><?php endif; ?>
-						<?php if ( $schedule ) : ?><div><dt><?php echo $meeting['has_details'] ? 'Orario evento' : 'Orario'; ?></dt><dd><?php get_template_part( 'template-parts/event-schedule', null, array( 'schedule' => $schedule ) ); ?></dd></div><?php endif; ?>
+						<?php if ( $schedule || $schedule_note ) : ?><div><dt><?php echo $meeting['has_details'] ? 'Orario evento' : 'Orario'; ?></dt><dd><?php get_template_part( 'template-parts/event-schedule', null, array( 'schedule' => $schedule, 'note' => $schedule_note ) ); ?></dd></div><?php endif; ?>
 						<?php if ( $has_location ) : ?>
 							<div>
 								<dt><?php echo $meeting['has_details'] ? 'Luogo evento' : 'Luogo'; ?></dt>

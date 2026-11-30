@@ -210,7 +210,9 @@ final class Fisar_CDJ_Meta_Boxes {
 		self::input( $post->ID, '_fisar_event_welcome_time', 'Ora accoglienza', 'time', 'Facoltativa.' );
 		self::input( $post->ID, '_fisar_event_start_time', 'Ora inizio', 'time', 'Lascia vuoto se è noto solo l’orario di ritrovo, da inserire nel riquadro Ritrovo e spostamenti.' );
 		self::input( $post->ID, '_fisar_event_end_time', 'Ora fine', 'time', 'Facoltativa.' );
-		echo '</div></section>';
+		echo '</div><div class="fisar-field"><label for="_fisar_event_schedule_note"><strong>Nota sugli orari (facoltativa)</strong></label>';
+		echo '<textarea class="widefat" id="_fisar_event_schedule_note" name="_fisar_event_schedule_note" rows="3" aria-describedby="fisar-event-schedule-note-help">' . esc_textarea( (string) get_post_meta( $post->ID, '_fisar_event_schedule_note', true ) ) . '</textarea>';
+		echo '<p class="description" id="fisar-event-schedule-note-help">Compare sotto gli orari, anche nel messaggio WhatsApp. Per esempio: Banco d’assaggio aperto dalle 11:00.</p></div></section>';
 	}
 
 	public static function render_event_meeting( WP_Post $post ): void {
@@ -485,6 +487,9 @@ final class Fisar_CDJ_Meta_Boxes {
 			$text_fields = array_diff( $text_fields, array( '_fisar_event_whatsapp' ) );
 		}
 		self::save_text_fields( $post_id, $text_fields );
+		if ( isset( $_POST['_fisar_event_schedule_note'] ) && is_string( $_POST['_fisar_event_schedule_note'] ) ) {
+			update_post_meta( $post_id, '_fisar_event_schedule_note', wp_slash( sanitize_textarea_field( wp_unslash( $_POST['_fisar_event_schedule_note'] ) ) ) );
+		}
 		if ( isset( $_POST['_fisar_event_booking_status'] ) ) {
 			update_post_meta( $post_id, '_fisar_event_booking_status', fisar_cdj_sanitize_event_booking_status( wp_unslash( $_POST['_fisar_event_booking_status'] ) ) );
 		}

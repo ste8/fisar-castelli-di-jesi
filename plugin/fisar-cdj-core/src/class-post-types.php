@@ -64,6 +64,7 @@ final class Fisar_CDJ_Post_Types {
 			'_fisar_event_welcome_time'          => 'string',
 			'_fisar_event_start_time'            => 'string',
 			'_fisar_event_end_time'              => 'string',
+			'_fisar_event_schedule_note'         => 'string',
 			'_fisar_event_mode'                  => 'string',
 			'_fisar_event_venue'                 => 'string',
 			'_fisar_event_address'               => 'string',
@@ -195,7 +196,7 @@ final class Fisar_CDJ_Post_Types {
 				if ( '_fisar_event_fee_options' === $key ) {
 					return fisar_cdj_sanitize_event_fee_options( $value );
 				}
-				if ( '_fisar_event_fee_note' === $key ) {
+				if ( in_array( $key, array( '_fisar_event_fee_note', '_fisar_event_schedule_note' ), true ) ) {
 					return is_string( $value ) ? sanitize_textarea_field( $value ) : '';
 				}
 				if ( in_array( $key, array( '_fisar_event_maps_url', '_fisar_course_maps_url' ), true ) ) {

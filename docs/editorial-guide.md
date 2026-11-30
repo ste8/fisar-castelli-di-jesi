@@ -54,6 +54,8 @@ Per una composizione regolare scegliere lo stile della Galleria **Griglia unifor
 
 Compilare data, orari (accoglienza, inizio, eventuale fine), modalità, luogo/indirizzo/città/provincia e, se disponibile, link Maps. Il nome della sede e l’indirizzo sono distinti; non incollare tutto nel solo nome. Per gli ibridi il luogo evidenzia anche la partecipazione online.
 
+Il campo **Nota sugli orari (facoltativa)**, nel gruppo degli orari, permette di aggiungere indicazioni come “Banco d’assaggio aperto dalle 11:00 alle 13:00 circa.” Compare sotto gli orari nel riepilogo, nelle informazioni pratiche e nel messaggio WhatsApp, anche quando gli orari strutturati non sono compilati. Se vuoto non aggiunge una nota; i salvataggi da editor precedenti che non inviano il campo conservano il valore esistente.
+
 Nel riquadro **Dettagli dell’evento** ci sono la data e la **Breve descrizione (facoltativa)**. Quest’ultima compare nelle liste e sotto il titolo del dettaglio solo se compilata: per gli Eventi non c’è un estratto automatico dal testo. Gli orari effettivi sono sotto il luogo nel riquadro **Modalità, luogo e orari dell’evento**. Il riquadro facoltativo **Ritrovo e spostamenti** segue quello del luogo anche quando WordPress ha già memorizzato un ordine personale dei riquadri; non vengono riscritte le preferenze salvate.
 
 ### Copertine degli eventi ricostruiti dai social
