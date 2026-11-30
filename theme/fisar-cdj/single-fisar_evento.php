@@ -3,6 +3,7 @@ get_header();
 the_post();
 
 $event_id      = get_the_ID();
+$has_poster    = has_post_thumbnail( $event_id );
 $event_dates   = Fisar_CDJ_Event_Calendar::for_event( $event_id );
 $date_label    = count( $event_dates ) > 1 ? 'Date' : 'Data';
 $welcome_time  = (string) get_post_meta( $event_id, '_fisar_event_welcome_time', true );
@@ -49,11 +50,13 @@ if ( $deadline['waiting_list'] ) {
 <main id="main-content">
 	<article <?php post_class( 'single-event' ); ?>>
 		<header class="content-hero">
-			<div class="container content-hero__grid">
-				<div class="content-hero__copy">
+			<div class="container content-hero__grid<?php echo $has_poster ? '' : ' content-hero__grid--without-poster'; ?>">
+				<div class="content-hero__heading">
 					<a class="back-link" href="<?php echo esc_url( fisar_cdj_theme_archive_url( Fisar_CDJ_Post_Types::EVENT, 'eventi' ) ); ?>"><span aria-hidden="true">←</span> Tutti gli eventi</a>
 					<p class="eyebrow"><?php echo $past ? 'Evento concluso' : ( $ongoing ? 'Evento in corso' : 'Evento in programma' ); ?></p>
 					<h1><?php the_title(); ?></h1>
+				</div>
+				<div class="content-hero__copy">
 					<?php get_template_part( 'template-parts/event-report-preview', null, array( 'reports' => $reports ) ); ?>
 					<?php if ( has_excerpt() ) : ?><p class="content-hero__lead"><?php echo esc_html( get_the_excerpt() ); ?></p><?php endif; ?>
 					<ul class="hero-facts">
@@ -81,7 +84,11 @@ if ( $deadline['waiting_list'] ) {
 					<?php if ( ! $past && ! $deadline['deadline'] && ! $deadline['limited_seats_notice'] && ! $deadline['status_notice'] ) : ?>
 						<a class="button event-registration-link" href="#event-registration"><?php echo esc_html( $registration_link_label ); ?> <span aria-hidden="true">↓</span></a>
 					<?php endif; ?>
+					<?php if ( ! $has_poster && ! $past ) : ?>
+						<?php get_template_part( 'template-parts/event-sold-out', null, array( 'details' => $deadline ) ); ?>
+					<?php endif; ?>
 				</div>
+				<?php if ( $has_poster ) : ?>
 				<div class="event-poster">
 					<div class="content-hero__media content-hero__media--poster">
 						<?php fisar_cdj_theme_post_image( $event_id, 'single-poster', true, 'eager' ); ?>
@@ -90,6 +97,7 @@ if ( $deadline['waiting_list'] ) {
 						<?php get_template_part( 'template-parts/event-sold-out', null, array( 'details' => $deadline ) ); ?>
 					<?php endif; ?>
 				</div>
+				<?php endif; ?>
 			</div>
 		</header>
 

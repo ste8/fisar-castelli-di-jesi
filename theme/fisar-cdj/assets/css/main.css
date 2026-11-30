@@ -2652,6 +2652,27 @@ blockquote {
 	min-width: 0;
 }
 
+.single-event .content-hero__grid {
+	row-gap: 1.25rem;
+}
+
+.single-event .content-hero__heading {
+	min-width: 0;
+	grid-column: 1 / -1;
+}
+
+.single-event .content-hero__heading h1 {
+	margin-bottom: 0;
+}
+
+.single-event .content-hero__grid--without-poster {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.single-event .content-hero__grid--without-poster .content-hero__copy {
+	max-width: 46rem;
+}
+
 :is(.single-event, .single-course) .back-link {
 	margin-bottom: 1.25rem;
 	font-weight: 500;
