@@ -35,6 +35,17 @@ try {
 	$check( ! str_contains( $render( $times, '' ), 'event-schedule__note' ), 'Empty notes add no paragraph.' );
 	$check( str_contains( $render( array(), $note ), 'event-schedule__note' ) && ! str_contains( $render( array(), $note ), '<time ' ), 'A note is usable without inventing a time.' );
 	$check( str_contains( $render( $times, '<script>alert(1)</script>' ), '&lt;script&gt;' ), 'The shared template escapes note text.' );
+	$list_note = "- Votazioni: 10:00–12:00.\n\n• Banco spumanti: 11:00–13:00.\n- Pranzo: 13:00.";
+	$list_html = $render( array(), $list_note );
+	$check( str_contains( $list_html, '<ul ' ) && substr_count( $list_html, '<li>' ) === 3 && ! str_contains( $list_html, '<time ' ), 'Explicit bullet lines render as a semantic list, without an invented start time.' );
+	$check( ! str_contains( $render( $times, "- Un punto\nUna nota normale" ), '<ul ' ), 'Mixed prose and list markers preserve the original plain-text note.' );
+	$check( str_contains( $render( array(), '- <script>alert(1)</script>' ), '&lt;script&gt;' ), 'List items escape markup too.' );
+	$check( ! str_contains( $render( array(), " \n\t" ), 'event-schedule__note' ), 'Whitespace-only notes add no paragraph or list.' );
+	$bold_note = "- *Votazioni*: *10:00–12:00*.\n- *Banco spumanti*: *11:00–13:00*.\n- *Pranzo: accoglienza dalle 12:30*, inizio alle 13:00.";
+	$bold_html = $render( array(), $bold_note );
+	$check( substr_count( $bold_html, '<strong>' ) === 5 && str_contains( $bold_html, '<strong>Pranzo: accoglienza dalle 12:30</strong>, inizio alle 13:00.' ), 'Single asterisks mark only the requested labels and times as bold.' );
+	$check( str_contains( $render( array(), '*<script>alert(1)</script>*' ), '<strong>&lt;script&gt;alert(1)&lt;/script&gt;</strong>' ), 'Bold formatting still escapes supplied HTML.' );
+	$check( ! str_contains( $render( array(), "*Aperto\nsenza chiusura* **doppio**" ), '<strong>' ), 'Unmatched, multiline and double asterisks remain literal text.' );
 	$meta_before = get_post_meta( $id );
 	$message = Fisar_CDJ_Event_WhatsApp_Message::generate( get_post( $id ) )['message'];
 	$check( str_contains( $message, 'Accoglienza dalle 12:30 · Inizio ore 13:00' ) && str_contains( $message, 'Banco d’assaggio aperto dalle 11:00 alle 13:00 circa.' ), 'WhatsApp includes the same note with the times.' );
@@ -60,6 +71,8 @@ try {
 	update_post_meta( $note_only, '_fisar_event_schedule_note', $note );
 	$check( '' === get_post_meta( $note_only, '_fisar_event_start_time', true ), 'The note-only fixture has no structured time.' );
 	$check( str_contains( Fisar_CDJ_Event_WhatsApp_Message::generate( get_post( $note_only ) )['message'], 'Banco d’assaggio aperto dalle 11:00' ), 'WhatsApp also exports notes without structured times.' );
+	update_post_meta( $note_only, '_fisar_event_schedule_note', $bold_note );
+	$check( str_contains( Fisar_CDJ_Event_WhatsApp_Message::generate( get_post( $note_only ) )['message'], '- *Votazioni*: *10:00–12:00*.' ), 'WhatsApp keeps bullet lines and its native bold markers.' );
 	WP_CLI::success( 'Schedule notes: native saves, permissions, legacy editors, sanitization, optional times and WhatsApp passed.' );
 	$keep = 'fixtures' === ( $args[0] ?? '' );
 	if ( $keep ) { foreach ( $created as $fixture ) { WP_CLI::line( $fixture . ' ' . get_permalink( $fixture ) ); } }

@@ -2879,6 +2879,25 @@ blockquote {
 	margin-top: 0;
 }
 
+.single-event .event-schedule__note strong {
+	color: inherit;
+	font-size: inherit;
+	font-weight: 600;
+	line-height: inherit;
+	letter-spacing: normal;
+	text-transform: none;
+}
+
+.single-event .event-schedule__note--list {
+	padding-left: 1.25rem;
+	list-style: disc;
+	white-space: normal;
+}
+
+.single-event .event-schedule__note--list > li + li {
+	margin-top: .4rem;
+}
+
 :is(.single-event, .single-course) .event-location {
 	display: block;
 	min-width: 0;
