@@ -29,6 +29,7 @@ try {
 	$c = $make( 'Corso tematico', array_merge( $meta, array( '_fisar_course_city' => 'Jesi', '_fisar_course_venue' => '', '_fisar_course_address' => '', '_fisar_course_type' => 'thematic', '_fisar_course_start_date' => '2024-02-14' ) ), array( 'post_content' => 'Unico nel corpo' ) );
 	$active = $make( 'Corso attivo', array( '_fisar_course_start_date' => '2087-01-01', '_fisar_course_end_date' => '2087-12-31', '_fisar_course_city' => 'Solofutura' ) );
 	$draft = $make( 'Bozza', $meta, array( 'post_status' => 'draft' ) );
+	$hidden = $make( 'Corso non elencato', array_merge( $meta, array( '_fisar_course_unlisted' => '1', '_fisar_course_archive_year' => '1991', '_fisar_course_city' => 'SoloNascosta' ) ) );
 	$check( array( $a ) === $ids( fisar_cdj_get_past_courses( -1, 1, array( 'year' => 2023 ) ) ), 'Year follows start date before archive year and ignores publication date.' );
 	$check( array( $b ) === $ids( fisar_cdj_get_past_courses( -1, 1, array( 'year' => 2022 ) ) ), 'Year-only editions remain searchable, without inventing a date.' );
 	foreach ( array( 'Degustazione', 'Unico', 'Glicine', 'Tigli', 'Città d’Arco' ) as $text ) {
@@ -47,6 +48,12 @@ try {
 	$check( 0 === fisar_cdj_get_past_courses( -1, 1, array( 'city' => "Jesi' OR 1=1 --" ) )->found_posts, 'City values are SQL parameters, not expressions.' );
 	$pages = array();
 	for ( $i = 0; $i < 25; $i++ ) { $pages[] = $make( 'CoperturaPagine', array_merge( $meta, array( '_fisar_course_archive_year' => '2020' ) ) ); }
+	// Historical imports may contain many unrelated and repeated metadata rows.
+	foreach ( $pages as $id ) {
+		for ( $i = 0; $i < 30; $i++ ) { add_post_meta( $id, '_fixture_extra_' . $i, 'Dato non usato nei filtri' ); }
+		add_post_meta( $id, '_fisar_course_archived', '1' );
+		add_post_meta( $id, '_fisar_course_end_date', '2020-06-30' );
+	}
 	$filters = array( 'year' => 2020, 'type' => 'sommelier', 'city' => 'Città d’Arco', 'text' => 'CoperturaPagine' );
 	$seen = array();
 	foreach ( array( 12, 12, 1 ) as $page => $count ) {
@@ -57,7 +64,7 @@ try {
 	$check( array_reverse( $pages ) === $seen, 'Stable archive order has no missing or repeated courses between pages.' );
 	$check( 24 === fisar_cdj_get_past_courses( 24, 1, $filters )->post_count && 1 === fisar_cdj_get_past_courses( 24, 2, $filters )->post_count, 'Page size changes preserve full coverage.' );
 	$options = Fisar_CDJ_Course_Filters::options();
-	$check( array( 2024, 2023, 2022, 2020 ) === $options['years'] && array( 'Città d’Arco', 'Jesi' ) === $options['cities'], 'Menu options come only from published concluded courses.' );
+	$check( array( 2024, 2023, 2022, 2020 ) === $options['years'] && array( 'Città d’Arco', 'Jesi' ) === $options['cities'], 'Menu options come only from published listed concluded courses, including dense historical metadata.' );
 	$query = new WP_Query(); $GLOBALS['wp_query'] = $query; $GLOBALS['wp_the_query'] = $query;
 	$query->query( array( 'post_type' => 'fisar_corso', 'anno' => 2020, 'tipologia' => 'sommelier', 'citta' => 'Città d’Arco', 'search' => 'CoperturaPagine', 'per_pagina' => 24 ) );
 	$_SERVER['REQUEST_URI'] = '/corsi/?' . http_build_query( Fisar_CDJ_Archive_Filters::url_args( $filters ) );

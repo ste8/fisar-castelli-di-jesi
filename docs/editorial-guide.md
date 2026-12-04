@@ -50,6 +50,12 @@ L’esportazione Facebook può contenere foto ridotte: prima di caricarle, confr
 
 Per una composizione regolare scegliere lo stile della Galleria **Griglia uniforme**: miniature quadrate su tre colonne da 38rem, due sotto questa soglia; anche l’ultima riga mantiene le stesse dimensioni. Il ritaglio è solo della cornice, con priorità alla parte alta delle foto verticali per conservare i volti. Le immagini ingrandite restano intere. Lasciare disattivato il ritaglio nativo; lo stile uniforme gestisce la presentazione senza modificare gli originali. Applicarlo ai racconti storici importati dai social; per le altre gallerie resta facoltativo.
 
+Le immagini JPEG, PNG, WebP e AVIF caricate da un utente autorizzato ricevono automaticamente copie web leggere durante il caricamento, anche quando il cron dell’anteprima è disabilitato. Il sito usa queste copie responsive per copertine, card e blocchi immagine; gli originali, i collegamenti di ingrandimento e le preparazioni social restano conservati. La conversione non aggiunge ritagli. Se le copie non sono ancora disponibili, compare la versione nativa WordPress.
+
+Per recuperare le immagini precedenti usare **Strumenti → Ottimizzazione immagini → Ottimizza immagini esistenti**. Lasciare la pagina aperta: il lavoro procede a piccoli gruppi, riutilizza le copie già pronte e segnala eventuali errori senza eliminare gli originali. Il pulsante Interrompi termina il gruppo in corso; nella stessa pagina è possibile riprendere. Dopo un aggiornamento della pagina, una nuova scansione ricontrolla anche le immagini già elaborate.
+
+La cache delle pagine pubbliche viene svuotata dopo il salvataggio completo di articoli, eventi, corsi e metadati collegati, comprese quote, orari, visibilità e copertine. Anche Home ed elenchi vengono rigenerati alla visita successiva. Le pagine con parametri e le sessioni autenticate sono escluse. In caso di necessità è disponibile **Impostazioni → WP Super Cache → Contenuti → Cancella la cache**; non occorre usarlo dopo ogni normale modifica.
+
 ## Eventi
 
 Compilare data, orari (accoglienza, inizio, eventuale fine), modalità, luogo/indirizzo/città/provincia e, se disponibile, link Maps. Il nome della sede e l’indirizzo sono distinti; non incollare tutto nel solo nome. Per gli ibridi il luogo evidenzia anche la partecipazione online.

@@ -221,23 +221,13 @@ function fisar_cdj_get_past_courses( int $limit = -1, int $page = 1, array $filt
 			'posts_per_page' => $limit,
 			'fisar_cdj_course_archive' => true,
 			'paged' => max( 1, $page ),
-			'meta_query'     => array(
-				'relation' => 'OR',
-				array( 'key' => '_fisar_course_cancelled', 'value' => '1', 'compare' => '=' ),
-				array( 'key' => '_fisar_course_archived', 'value' => '1', 'compare' => '=' ),
-				array(
-					'relation' => 'AND',
-					array( 'key' => '_fisar_course_end_date', 'value' => '', 'compare' => '!=' ),
-					array( 'key' => '_fisar_course_end_date', 'value' => fisar_cdj_today(), 'compare' => '<', 'type' => 'DATE' ),
-				),
-			),
 		), $filters )
 	);
 }
 
 /** Scoped ordering also includes courses whose exact start/end dates are unknown. */
 function fisar_cdj_course_archive_orderby( string $orderby, WP_Query $query ): string {
-	if ( ! $query->get( 'fisar_cdj_course_archive' ) || Fisar_CDJ_Post_Types::COURSE !== $query->get( 'post_type' ) ) {
+	if ( ! $query->get( 'fisar_cdj_course_archive' ) || Fisar_CDJ_Post_Types::COURSE !== $query->get( 'post_type' ) || 'none' === $query->get( 'orderby' ) ) {
 		return $orderby;
 	}
 	global $wpdb;

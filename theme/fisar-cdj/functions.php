@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FISAR_CDJ_THEME_VERSION', '1.6.171' );
+define( 'FISAR_CDJ_THEME_VERSION', '1.6.172' );
 
 require_once __DIR__ . '/inc/social-metadata.php';
 require_once __DIR__ . '/inc/training-journey.php';
@@ -93,7 +93,7 @@ add_filter( 'render_block_core/image', 'fisar_cdj_theme_gallery_image_orientatio
 
 /** Derivatives affect rendered HTML only; native gallery blocks and lightbox sources stay intact. */
 function fisar_cdj_theme_optimized_image_attributes( int $id, string $sizes ): array {
-	if ( ! class_exists( 'Fisar_CDJ_Media_Variants' ) ) { return array(); }
+	if ( ! class_exists( 'Fisar_CDJ_Media_Variants' ) || ! Fisar_CDJ_Media_Variants::supported( $id ) ) { return array(); }
 	$variants = Fisar_CDJ_Media_Variants::web( $id, false );
 	if ( is_wp_error( $variants ) || ! $variants ) { return array(); }
 	$default = $variants[ min( 2, count( $variants ) - 1 ) ];
@@ -102,6 +102,26 @@ function fisar_cdj_theme_optimized_image_attributes( int $id, string $sizes ): a
 		'srcset' => implode( ', ', array_map( static fn( $image ) => $image['url'] . ' ' . $image['width'] . 'w', $variants ) ),
 	);
 }
+
+/** Use the same responsive copies for covers, cards and other native attachment images. */
+function fisar_cdj_theme_optimize_attachment( array $attributes, WP_Post $attachment ): array {
+	if ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || is_feed() ) { return $attributes; }
+	$sizes = $attributes['sizes'] ?? '(max-width: 46rem) calc(100vw - 2rem), 46rem';
+	return array_merge( $attributes, fisar_cdj_theme_optimized_image_attributes( $attachment->ID, $sizes ) );
+}
+add_filter( 'wp_get_attachment_image_attributes', 'fisar_cdj_theme_optimize_attachment', 20, 2 );
+
+/** Stored blocks and links to original photographs remain untouched, including the lightbox. */
+function fisar_cdj_theme_optimize_content_image( string $html, array $block ): string {
+	$id = (int) ( $block['attrs']['id'] ?? 0 );
+	if ( is_admin() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) || is_feed() || ! $id ) { return $html; }
+	$processor = new WP_HTML_Tag_Processor( $html );
+	if ( ! $processor->next_tag( 'IMG' ) ) { return $html; }
+	$sizes = $processor->get_attribute( 'sizes' ) ?: '(max-width: 46rem) calc(100vw - 2rem), 46rem';
+	foreach ( fisar_cdj_theme_optimized_image_attributes( $id, $sizes ) as $name => $value ) { $processor->set_attribute( $name, $value ); }
+	return $processor->get_updated_html();
+}
+add_filter( 'render_block_core/image', 'fisar_cdj_theme_optimize_content_image', 25, 2 );
 
 function fisar_cdj_theme_optimize_gallery( string $html, array $block ): string {
 	if ( is_admin() || ! is_singular( 'post' ) || ! str_contains( $block['attrs']['className'] ?? '', 'is-style-fisar-photo-grid' ) ) { return $html; }
@@ -485,10 +505,7 @@ function fisar_cdj_theme_post_image( int $post_id, string $class = '', bool $inf
 	$sizes = '(min-width: 64rem) 34rem, calc(100vw - 2rem)';
 	if ( 'editorial-image__asset' === $class ) { $sizes = '(min-width: 24rem) 336px, calc(100vw - 3rem)'; }
 	if ( 'news-card__image' === $class ) { $sizes = is_home() || is_archive() || is_search() ? '(min-width: 38rem) 128px, calc(100vw - 2rem)' : '(min-width: 64rem) 24rem, (min-width: 38rem) 45vw, calc(100vw - 2rem)'; }
-	$attributes = array_merge(
-		array( 'class' => $class, 'alt' => $alt, 'loading' => $loading, 'decoding' => 'async', 'sizes' => $sizes ),
-		fisar_cdj_theme_optimized_image_attributes( $attachment_id, $sizes )
-	);
+	$attributes = array( 'class' => $class, 'alt' => $alt, 'loading' => $loading, 'decoding' => 'async', 'sizes' => $sizes );
 	echo wp_get_attachment_image( $attachment_id, 'large', false, $attributes ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Native WordPress image escaping.
 }
 

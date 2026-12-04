@@ -32,10 +32,23 @@ final class Fisar_CDJ_Course_Filters {
 		if ( null !== $options ) { return $options; }
 		$years = array();
 		$cities = array();
-		foreach ( fisar_cdj_get_past_courses()->posts as $course ) {
-			$year = self::year( $course->ID );
+		// Filter menus need metadata, not ordered full posts or a pagination count.
+		$courses = new WP_Query( self::query_args( array(
+			'post_type' => Fisar_CDJ_Post_Types::COURSE,
+			'post_status' => 'publish',
+			'fisar_cdj_course_archive' => true,
+			'posts_per_page' => -1,
+			'fields' => 'ids',
+			'orderby' => 'none',
+			'no_found_rows' => true,
+			'update_post_meta_cache' => false,
+			'update_post_term_cache' => false,
+		), array() ) );
+		update_meta_cache( 'post', $courses->posts );
+		foreach ( $courses->posts as $course_id ) {
+			$year = self::year( (int) $course_id );
 			if ( $year ) { $years[ $year ] = $year; }
-			$city = trim( (string) get_post_meta( $course->ID, '_fisar_course_city', true ) );
+			$city = trim( (string) get_post_meta( $course_id, '_fisar_course_city', true ) );
 			if ( '' !== $city ) {
 				$key = function_exists( 'mb_strtolower' ) ? mb_strtolower( $city ) : strtolower( $city );
 				$cities[ $key ] = $city;
@@ -76,6 +89,16 @@ final class Fisar_CDJ_Course_Filters {
 	public static function where( string $where, WP_Query $query ): string {
 		global $wpdb;
 		if ( ! self::applies( $query ) ) { return $where; }
+		// OR meta_query joins multiply unrelated metadata rows before GROUP BY.
+		// A correlated EXISTS keeps one candidate row per course, even with missing flags.
+		$where .= $wpdb->prepare(
+			" AND EXISTS (SELECT 1 FROM {$wpdb->postmeta} course_state
+			 WHERE course_state.post_id = {$wpdb->posts}.ID AND (
+				(course_state.meta_key IN ('_fisar_course_cancelled', '_fisar_course_archived') AND course_state.meta_value = '1')
+				OR (course_state.meta_key = '_fisar_course_end_date' AND course_state.meta_value != '' AND CAST(course_state.meta_value AS DATE) < %s)
+			 ))",
+			fisar_cdj_today()
+		);
 		$filters = $query->get( 'fisar_cdj_course_filters' );
 		if ( $filters['year'] ) {
 			$start = self::meta_value( '_fisar_course_start_date' );

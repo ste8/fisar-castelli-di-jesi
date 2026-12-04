@@ -8,10 +8,22 @@ final class Fisar_CDJ_Media_Variants {
 	public static function init(): void {
 		add_action( 'delete_attachment', array( self::class, 'delete_files' ) );
 		add_action( 'fisar_cdj_prepare_web_image', array( self::class, 'web' ) );
-		add_filter( 'wp_update_attachment_metadata', static function ( mixed $metadata, int $id ): mixed {
-			if ( is_array( $metadata ) ) { self::schedule_web( $id ); }
-			return $metadata;
-		}, 20, 2 );
+		add_filter( 'wp_update_attachment_metadata', array( self::class, 'prepare_upload' ), 20, 2 );
+	}
+
+	/** Finish copies during an authorized upload, even where staging cron is paused. */
+	public static function prepare_upload( mixed $metadata, int $id ): mixed {
+		if ( ! is_array( $metadata ) || ! self::supported( $id ) ) { return $metadata; }
+		if ( current_user_can( 'upload_files' ) ) {
+			$result = self::web( $id );
+			if ( ! is_wp_error( $result ) ) { return $metadata; }
+		}
+		self::schedule_web( $id );
+		return $metadata;
+	}
+
+	public static function supported( int $id ): bool {
+		return in_array( get_post_mime_type( $id ), array( 'image/jpeg', 'image/png', 'image/webp', 'image/avif' ), true );
 	}
 
 	public static function social( int $id, string $service = 'instagram' ): array|WP_Error {
@@ -25,7 +37,7 @@ final class Fisar_CDJ_Media_Variants {
 	}
 
 	private static function schedule_web( int $id ): void {
-		if ( ! in_array( get_post_mime_type( $id ), array( 'image/jpeg', 'image/png', 'image/webp', 'image/avif' ), true ) ) { return; }
+		if ( ! self::supported( $id ) ) { return; }
 		if ( ! wp_next_scheduled( 'fisar_cdj_prepare_web_image', array( $id ) ) ) { wp_schedule_single_event( time() + 10, 'fisar_cdj_prepare_web_image', array( $id ) ); }
 	}
 
@@ -88,20 +100,21 @@ final class Fisar_CDJ_Media_Variants {
 	}
 
 	private static function make_web( int $id, string $source, string $signature ): array|WP_Error {
+		wp_raise_memory_limit( 'image' );
 		$editor = wp_get_image_editor( $source );
 		if ( is_wp_error( $editor ) ) { return $editor; }
 		$size = $editor->get_size();
 		$max_width = max( 1, min( 2048, $size['width'], (int) floor( $size['width'] * 2560 / $size['height'] ) ) );
-		$widths = array_unique( array_merge( array_filter( self::WEB_WIDTHS, static fn( $width ) => $width < $max_width ), array( $max_width ) ) );
+		// WordPress treats a one-pixel difference as a no-op; keep the larger copy only.
+		$widths = array_unique( array_merge( array_filter( self::WEB_WIDTHS, static fn( $width ) => $width < $max_width - 1 ), array( $max_width ) ) );
 		$mime = wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) ) ? 'image/webp' : 'image/jpeg';
 		$extension = 'image/webp' === $mime ? 'webp' : 'jpg';
 		$files = array();
-		foreach ( $widths as $width ) {
+		$editor->set_quality( 78 );
+		// Decode the source once; progressively resize from largest to smallest without reloading it.
+		foreach ( array_reverse( $widths ) as $width ) {
 			$path = dirname( $source ) . '/fisar-' . $id . '-' . $signature . '-web-' . $width . '.' . $extension;
 			if ( ! is_file( $path ) ) {
-				$editor = wp_get_image_editor( $source );
-				if ( is_wp_error( $editor ) ) { return $editor; }
-				$editor->set_quality( 78 );
 				if ( $width < $size['width'] || $size['height'] > 2560 ) {
 					$resized = $editor->resize( $width, 2560, false );
 					if ( is_wp_error( $resized ) ) { return $resized; }
@@ -113,7 +126,7 @@ final class Fisar_CDJ_Media_Variants {
 			if ( is_wp_error( $info ) ) { return $info; }
 			$files[] = $info;
 		}
-		return $files;
+		return array_reverse( $files );
 	}
 
 	/** Facebook keeps the photograph's proportions, with no added canvas or crop. */
