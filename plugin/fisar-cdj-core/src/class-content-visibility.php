@@ -11,6 +11,7 @@ final class Fisar_CDJ_Content_Visibility {
 	private const NONCE_ACTION = 'fisar_cdj_save_event_visibility';
 	private const NONCE_NAME = '_fisar_event_visibility_nonce';
 	private const EDITOR_QUERY = 'fisar_event_visibility_editor';
+	private const QUERY_KEYS = 'fisar_content_visibility_keys';
 
 	public static function init(): void {
 		foreach ( self::FIELDS as $type => $key ) {
@@ -19,6 +20,7 @@ final class Fisar_CDJ_Content_Visibility {
 			if ( 'fisar_evento' !== $type ) { add_filter( 'get_user_option_meta-box-order_' . $type, array( self::class, 'box_order' ) ); }
 		}
 		add_action( 'pre_get_posts', array( self::class, 'filter_query' ), 30 );
+		add_filter( 'posts_where', array( self::class, 'query_where' ), 10, 2 );
 		add_filter( 'get_previous_post_where', array( self::class, 'adjacent_where' ) );
 		add_filter( 'get_next_post_where', array( self::class, 'adjacent_where' ) );
 		add_filter( 'wp_robots', array( self::class, 'robots' ) );
@@ -73,6 +75,7 @@ final class Fisar_CDJ_Content_Visibility {
 
 	/** Also applies to secondary queries, feeds, REST search and native sitemap queries. */
 	public static function filter_query( WP_Query $query ): void {
+		$query->set( self::QUERY_KEYS, array() );
 		if ( is_admin() || $query->is_singular() || $query->get( self::EDITOR_QUERY ) ) {
 			return;
 		}
@@ -80,9 +83,18 @@ final class Fisar_CDJ_Content_Visibility {
 		if ( $types && ! in_array( 'any', (array) $types, true ) && ! array_intersect( array_keys( self::FIELDS ), (array) $types ) ) {
 			return;
 		}
-		$visible = array( 'relation' => 'AND' );
+		$keys = array();
 		foreach ( self::FIELDS as $type => $key ) {
 			if ( $types && ! in_array( 'any', (array) $types, true ) && ! in_array( $type, (array) $types, true ) ) { continue; }
+			$keys[] = $key;
+		}
+		if ( ! $query->get( 'suppress_filters' ) ) {
+			$query->set( self::QUERY_KEYS, $keys );
+			return;
+		}
+		// get_posts() suppresses SQL hooks by default: retain native filtering there.
+		$visible = array( 'relation' => 'AND' );
+		foreach ( $keys as $key ) {
 			$visible[] = array(
 				'relation' => 'OR',
 				array( 'key' => $key, 'compare' => 'NOT EXISTS' ),
@@ -91,6 +103,22 @@ final class Fisar_CDJ_Content_Visibility {
 		}
 		$existing = $query->get( 'meta_query' );
 		$query->set( 'meta_query', $existing ? array( 'relation' => 'AND', $existing, $visible ) : $visible );
+	}
+
+	/** Test metadata existence without multiplying rows or disturbing other meta queries. */
+	public static function query_where( string $where, WP_Query $query ): string {
+		global $wpdb;
+		foreach ( $query->get( self::QUERY_KEYS, array() ) as $key ) {
+			// Preserve missing flags and the legacy result for repeated/conflicting metadata.
+			$where .= $wpdb->prepare(
+				" AND (NOT EXISTS (SELECT 1 FROM {$wpdb->postmeta} visibility_flag
+				 WHERE visibility_flag.post_id = {$wpdb->posts}.ID AND visibility_flag.meta_key = %s)
+				 OR EXISTS (SELECT 1 FROM {$wpdb->postmeta} visibility_listed
+				 WHERE visibility_listed.post_id = {$wpdb->posts}.ID AND visibility_listed.meta_key = %s AND visibility_listed.meta_value != '1'))",
+				$key, $key
+			);
+		}
+		return $where;
 	}
 
 	/** Adjacent-post navigation uses its own SQL instead of WP_Query. */

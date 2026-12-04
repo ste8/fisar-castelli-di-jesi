@@ -46,8 +46,10 @@ try {
 	$secondary = $query( $arguments, false );
 	$check( 10 === count( $secondary->posts ), 'Secondary queries, including Home cards, retain their own page size.' );
 	$search = $query( array_merge( $arguments, array( 's' => 'paginazione', 'posts_per_page' => 7 ) ) );
-	$check( 7 === count( $search->posts ), 'Search results retain their own page size.' );
-	WP_CLI::success( 'Blog pagination: 12/12/1, complete ordered coverage, next/previous boundaries and unaffected secondary/search queries passed.' );
+	$check( 12 === count( $search->posts ), 'Global main search uses its configured twelve results per page.' );
+	$secondary_search = $query( array_merge( $arguments, array( 's' => 'paginazione', 'posts_per_page' => 7 ) ), false );
+	$check( 7 === count( $secondary_search->posts ), 'Secondary search queries retain their own page size.' );
+	WP_CLI::success( 'Blog pagination: 12/12/1, complete ordered coverage, next/previous boundaries, global search size and independent secondary queries passed.' );
 } finally {
 	foreach ( array_reverse( $created ) as $id ) {
 		wp_delete_post( $id, true );
