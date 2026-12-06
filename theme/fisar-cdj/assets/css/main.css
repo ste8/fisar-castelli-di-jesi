@@ -2357,6 +2357,14 @@ blockquote {
 	right: .5rem !important;
 }
 
+/* Safari may consume the first tap to reveal hover-only controls. Keep them visible on touch. */
+@media (hover: none), (pointer: coarse) {
+	.wp-block-gallery .wp-lightbox-container[data-fisar-photo] .lightbox-trigger {
+		opacity: 1;
+		transition: none;
+	}
+}
+
 @media (min-width: 38rem) {
 	.wp-block-gallery.has-nested-images.is-style-fisar-photo-grid {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
