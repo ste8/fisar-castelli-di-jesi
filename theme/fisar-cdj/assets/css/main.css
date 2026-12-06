@@ -2311,6 +2311,11 @@ blockquote {
 	padding-block: clamp(2.5rem, 5vw, 4rem);
 }
 
+/* Keep the gallery dialog above the WordPress toolbar, including for signed-in previews. */
+.pswp {
+	z-index: 100100;
+}
+
 /* Crop only the square frame. Image dimensions stay proportional for the native lightbox. */
 .wp-block-gallery.has-nested-images.is-style-fisar-photo-grid {
 	display: grid;

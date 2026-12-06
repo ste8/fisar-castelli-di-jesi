@@ -4,11 +4,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FISAR_CDJ_THEME_VERSION', '1.6.172' );
+define( 'FISAR_CDJ_THEME_VERSION', '1.6.174' );
 
 require_once __DIR__ . '/inc/social-metadata.php';
 require_once __DIR__ . '/inc/training-journey.php';
 require_once __DIR__ . '/inc/search-preview.php';
+require_once __DIR__ . '/inc/gallery-lightbox.php';
 
 function fisar_cdj_theme_event_pagination_query_vars( array $vars ): array {
 	$vars[] = 'eventi_futuri';
