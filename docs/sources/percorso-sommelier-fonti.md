@@ -1,4 +1,4 @@
-# Percorso sommelier — fonti della prima versione
+# Percorso sommelier — fonti e revisioni
 
 Consultate il 10 novembre 2026 per la pagina **Diventare sommelier**, predisposta soltanto nel WordPress locale. Il [testo a blocchi](percorso-sommelier.html) è un riferimento editoriale, non una sincronizzazione automatica con Aruba o con eventuali modifiche successive dell’utente.
 
@@ -22,3 +22,11 @@ Formazione superiore facoltativa dopo la qualifica, con percorsi distinti. Il C&
 Fotografia già presente nella Libreria media: attestati e tastevin sul tavolo; media 223 su Aruba, 215 nella copia locale. Il testo sorgente usa gli URL dell’anteprima Aruba, rimappati soltanto per la prova locale.
 
 Aggiornamento dell’11 novembre 2026: su richiesta dell’utente la pagina resta raggiungibile dal solo URL durante la revisione. Rimossi il richiamo nell’archivio Corsi e il collegamento da La FISAR, ripristinando lì il precedente riferimento nazionale. Nessuna voce di menu o richiamo Home. Contenuto ed editor restano WordPress nativi; aggiornamento di tema e pubblicazione su Aruba da fare successivamente alla revisione.
+
+## Revisione del 5 dicembre 2026
+
+Ricontrollati tutti i sei riferimenti nazionali sopra elencati, compreso Degustatore ufficiale, ora accessibile. Confermati i contenuti dei tre livelli e le descrizioni delle qualifiche superiori. La pagina C&D continua a distinguere formazione base e approfondimento successivo; le due panoramiche nazionali non elencano esattamente le stesse qualifiche, perciò restano le descrizioni prudenti e i riferimenti alle procedure specifiche.
+
+Testo della pagina 3926 aggiornato nell’editor nativo Aruba: progressione dei livelli più esplicita, C&D distinto dal percorso di base e dalle qualifiche successive, FAQ pratiche per proseguire da corsi precedenti, iscriversi e chiedere informazioni quando non c’è un’edizione disponibile. Date, costi e materiali non sono duplicati: rimando alle singole schede. Nessuna nuova promessa di durata, dotazioni o riconoscimento automatico di altri corsi.
+
+Aggiornato il solo collegamento nella pagina La FISAR (92), preservando il resto del contenuto corrente. Rimosso il percorso sommelier dalle esclusioni della ricerca globale, mantenendo esclusa Servizi. Restano i riferimenti nazionali in fondo alla pagina; nessuna aggiunta ai menu, alla Home o all’archivio Corsi. Il testo a blocchi qui conservato rispecchia questa revisione, senza automatismi di sovrascrittura dei contenuti Aruba.

@@ -55,6 +55,16 @@ try {
 	$check( 4 === (int) $query( 'FisarGlobalFixture', array( 'tipo' => array( 'blog' ) ) )->found_posts, 'Malformed type falls back to all supported contents.' );
 	$check( 0 === (int) $query( 'HiddenPageFixture' )->found_posts, 'A published page kept available only for direct review stays excluded.' );
 	$check( 0 === (int) $query( 'HiddenPageFixture', array( 'tipo' => 'pagine' ) )->found_posts, 'The Pages filter cannot expose excluded pages.' );
+	$training = get_page_by_path( 'diventare-sommelier' );
+	$training_id = $training instanceof WP_Post ? $training->ID : $make( 'page', array( 'post_name' => 'diventare-sommelier', 'post_title' => 'Diventare sommelier' ) );
+	foreach ( array( '', 'pagine' ) as $type ) {
+		$results = $query( '"Diventare sommelier"', array( 'tipo' => $type ) );
+		$check( in_array( $training_id, wp_list_pluck( $results->posts, 'ID' ), true ), 'The training journey is searchable in all results and in Pages.' );
+	}
+	$services = get_page_by_path( 'servizi' );
+	$services_id = $services instanceof WP_Post ? $services->ID : $make( 'page', array( 'post_name' => 'servizi', 'post_title' => 'Servizi sommelier' ) );
+	$service_results = $query( '"' . get_the_title( $services_id ) . '"', array( 'tipo' => 'pagine' ) );
+	$check( ! in_array( $services_id, wp_list_pluck( $service_results->posts, 'ID' ), true ), 'Services remains available only through its direct URL.' );
 	$contacts = get_page_by_path( 'contatti' );
 	$check( $contacts instanceof WP_Post, 'Local Contacts page exists.' );
 	$contacts_before = get_post( $contacts->ID, ARRAY_A );
