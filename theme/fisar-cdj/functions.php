@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FISAR_CDJ_THEME_VERSION', '1.6.175' );
+define( 'FISAR_CDJ_THEME_VERSION', '1.6.176' );
 
 require_once __DIR__ . '/inc/social-metadata.php';
 require_once __DIR__ . '/inc/training-journey.php';
@@ -125,7 +125,7 @@ function fisar_cdj_theme_optimize_content_image( string $html, array $block ): s
 add_filter( 'render_block_core/image', 'fisar_cdj_theme_optimize_content_image', 25, 2 );
 
 function fisar_cdj_theme_optimize_gallery( string $html, array $block ): string {
-	if ( is_admin() || ! is_singular( 'post' ) || ! str_contains( $block['attrs']['className'] ?? '', 'is-style-fisar-photo-grid' ) ) { return $html; }
+	if ( is_admin() || ! is_singular( 'post' ) ) { return $html; }
 	$processor = new WP_HTML_Tag_Processor( $html );
 	while ( $processor->next_tag( 'IMG' ) ) {
 		if ( ! preg_match( '/\bwp-image-(\d+)\b/', $processor->get_attribute( 'class' ) ?? '', $match ) ) { continue; }

@@ -2316,7 +2316,9 @@ blockquote {
 	z-index: 100100;
 }
 
-/* Crop only the square frame. Image dimensions stay proportional for the native lightbox. */
+/* Blog galleries use square previews automatically; other content can opt in to the block style.
+ * Crop only the frame: proportional images and full-photo zoom remain intact. */
+.single-news .wp-block-gallery.has-nested-images,
 .wp-block-gallery.has-nested-images.is-style-fisar-photo-grid {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2324,6 +2326,7 @@ blockquote {
 	gap: clamp(.5rem, 1.5vw, 1rem);
 }
 
+.single-news .wp-block-gallery.has-nested-images > figure.wp-block-image:not(#individual-image),
 .wp-block-gallery.has-nested-images.is-style-fisar-photo-grid > figure.wp-block-image:not(#individual-image) {
 	position: relative;
 	display: block;
@@ -2334,6 +2337,7 @@ blockquote {
 	overflow: hidden;
 }
 
+.single-news .wp-block-gallery.has-nested-images > figure.wp-block-image img:not(.emoji),
 .wp-block-gallery.has-nested-images.is-style-fisar-photo-grid > figure.wp-block-image img:not(.emoji) {
 	position: absolute;
 	top: 50%;
@@ -2345,6 +2349,7 @@ blockquote {
 	transform: translate(-50%, -50%);
 }
 
+.single-news .wp-block-gallery.has-nested-images > figure.wp-block-image img.fisar-photo-portrait,
 .wp-block-gallery.has-nested-images.is-style-fisar-photo-grid > figure.wp-block-image img.fisar-photo-portrait {
 	top: 0;
 	width: 100% !important;
@@ -2352,9 +2357,46 @@ blockquote {
 	transform: translateX(-50%);
 }
 
+.single-news .wp-block-gallery.has-nested-images .lightbox-trigger,
 .wp-block-gallery.has-nested-images.is-style-fisar-photo-grid .lightbox-trigger {
 	top: .5rem !important;
 	right: .5rem !important;
+}
+
+/* Gallery-wide captions span the grid; image captions remain inside their own frame. */
+.single-news .wp-block-gallery.has-nested-images > .blocks-gallery-caption,
+.wp-block-gallery.has-nested-images.is-style-fisar-photo-grid > .blocks-gallery-caption {
+	grid-column: 1 / -1;
+}
+
+/* Older shortcode galleries keep their captions and link settings, with the same square previews. */
+.single-news .gallery {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(.5rem, 1.5vw, 1rem);
+}
+
+.single-news .gallery .gallery-item {
+	width: 100%;
+	max-width: none;
+	margin: 0;
+}
+
+.single-news .gallery .gallery-icon {
+	aspect-ratio: 1;
+	overflow: hidden;
+}
+
+.single-news .gallery .gallery-icon a {
+	display: block;
+	height: 100%;
+}
+
+.single-news .gallery .gallery-icon img:not(.emoji) {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	object-position: center 20%;
 }
 
 /* Safari may consume the first tap to reveal hover-only controls. Keep them visible on touch. */
@@ -2366,6 +2408,8 @@ blockquote {
 }
 
 @media (min-width: 38rem) {
+	.single-news .gallery,
+	.single-news .wp-block-gallery.has-nested-images,
 	.wp-block-gallery.has-nested-images.is-style-fisar-photo-grid {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}

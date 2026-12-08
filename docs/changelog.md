@@ -2,6 +2,10 @@
 
 Solo cambiamenti significativi. Dettagli, prove e versioni precedenti sono nella cronologia Git; il diario pre-pulizia è nel commit `6ec7e27`, al percorso storico `docs/07-development/changelog.md`. Le guide correnti non richiedono di leggere quel diario.
 
+## 8 dicembre 2026 — Griglia uniforme automatica nel Blog
+
+Tema 1.6.176 pubblicato su Aruba: tutte le gallerie degli articoli, nuove ed esistenti, hanno miniature quadrate su tre colonne desktop e due mobile, compresa l’ultima riga. Vale anche senza stile assegnato al blocco e per le gallerie shortcode. Foto intere nell’ingrandimento, ordine e contenuti conservati; nessun risalvataggio degli articoli. Collaudo locale e remoto sul racconto degli Spumanti Italiani, test delle gallerie e confronto anonimo dei contenuti superati.
+
 ## 22 novembre 2026 — Focus iniziale nel campo di ricerca
 
 Tema 1.6.163 pubblicato su Aruba su autorizzazione esplicita: aprendo Cerca dalla Home o dall’intestazione, la pagina vuota assegna il focus al campo tramite `autofocus` HTML nativo, anche senza JavaScript. Attributo assente quando il testo della ricerca è già compilato. Verificati in locale e su Aruba il click dalla Home, il focus effettivo e la scrittura senza altri clic con aggiornamento dei risultati; controllo anonimo dell’attributo nelle due condizioni, noindex e assenza di nuovi errori console. Core invariato a 1.3.67, nessun salvataggio editoriale. Pacchetto, rollback tema 1.6.162 e screenshot in `.local-deployment/release/search-autofocus-2026-11-22/`.
