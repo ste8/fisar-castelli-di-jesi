@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FISAR_CDJ_THEME_VERSION', '1.6.178' );
+define( 'FISAR_CDJ_THEME_VERSION', '1.6.179' );
 
 require_once __DIR__ . '/inc/social-metadata.php';
 require_once __DIR__ . '/inc/training-journey.php';
@@ -69,6 +69,12 @@ function fisar_cdj_theme_setup(): void {
 	);
 }
 add_action( 'after_setup_theme', 'fisar_cdj_theme_setup' );
+
+/** Page heroes already render native excerpts; expose that field to editors. */
+function fisar_cdj_theme_page_excerpts(): void {
+	add_post_type_support( 'page', 'excerpt' );
+}
+add_action( 'init', 'fisar_cdj_theme_page_excerpts' );
 
 function fisar_cdj_theme_gallery_style(): void {
 	register_block_style( 'core/gallery', array( 'name' => 'fisar-photo-grid', 'label' => 'Griglia uniforme' ) );

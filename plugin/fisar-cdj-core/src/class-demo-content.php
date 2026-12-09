@@ -179,7 +179,7 @@ final class Fisar_CDJ_Demo_Content {
 			'follow' => array(
 				'title'   => 'Come seguirci',
 				'slug'    => 'seguici',
-				'excerpt' => 'Scegli il canale che preferisci per seguire eventi, corsi e vita della Delegazione.',
+				'excerpt' => 'Scegli il canale che preferisci per ricevere aggiornamenti su eventi, corsi e vita della Delegazione.',
 				'content' => '',
 			),
 			'values' => array(
