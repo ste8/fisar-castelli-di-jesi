@@ -2,6 +2,10 @@
 
 Solo cambiamenti significativi. Dettagli, prove e versioni precedenti sono nella cronologia Git; il diario pre-pulizia è nel commit `6ec7e27`, al percorso storico `docs/07-development/changelog.md`. Le guide correnti non richiedono di leggere quel diario.
 
+## 9 dicembre 2026 — Due pagine formative e sottomenu Corsi
+
+Diventare sommelier conserva i tre livelli, l’esame e le FAQ iniziali; la nuova pagina Dopo il diploma da sommelier raccoglie C&D e percorsi superiori, con fonti pertinenti e rimandi reciproci. URL e animazione della pagina iniziale conservati, compresa l’ancora storica dopo-il-diploma come rinvio. Menu Corsi: Corsi in programma, Corsi passati, Diventare sommelier, Dopo il diploma da sommelier. Prime due destinazioni sulle ancore dell’archivio esistente. Tema 1.6.181 pubblicato su Aruba per condividere lo stile formativo; testi e blocchi verificati, menu desktop/mobile e ricerca anonima collaudati.
+
 ## 9 dicembre 2026 — Soci in evidenza e Servizi nel menu
 
 Tema 1.6.178 pubblicato su Aruba: rimossa la CTA Diventa socio, Soci spostato in fondo al menu e distinto con sfondo chiaro e bordo oro anche su mobile. Sottomenu desktop allineato a destra per rimanere nel viewport. Aggiunta la voce nativa Servizi dopo Corsi; Seguici, Contatti e i due figli di Soci conservati. Collaudo locale a 1120/390/320 px e remoto a 1120/390 px, nessun overflow; CSS pubblico identico alla sorgente, noindex e contenuto principale Home conservati.

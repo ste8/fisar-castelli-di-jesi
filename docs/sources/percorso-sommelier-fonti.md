@@ -30,3 +30,9 @@ Ricontrollati tutti i sei riferimenti nazionali sopra elencati, compreso Degusta
 Testo della pagina 3926 aggiornato nell’editor nativo Aruba: progressione dei livelli più esplicita, C&D distinto dal percorso di base e dalle qualifiche successive, FAQ pratiche per proseguire da corsi precedenti, iscriversi e chiedere informazioni quando non c’è un’edizione disponibile. Date, costi e materiali non sono duplicati: rimando alle singole schede. Nessuna nuova promessa di durata, dotazioni o riconoscimento automatico di altri corsi.
 
 Aggiornato il solo collegamento nella pagina La FISAR (92), preservando il resto del contenuto corrente. Rimosso il percorso sommelier dalle esclusioni della ricerca globale, mantenendo esclusa Servizi. Restano i riferimenti nazionali in fondo alla pagina; nessuna aggiunta ai menu, alla Home o all’archivio Corsi. Il testo a blocchi qui conservato rispecchia questa revisione, senza automatismi di sovrascrittura dei contenuti Aruba.
+
+## Divisione del 9 dicembre 2026
+
+Su richiesta dell’utente, la pagina 3926 conserva titolo, URL `/diventare-sommelier/`, introduzione, foto, livelli, esame e FAQ iniziali. La precedente sezione dopo il diploma è stata spostata nella pagina 4127 `/dopo-il-diploma-da-sommelier/`, con titolo **Dopo il diploma da sommelier**. Testi dei tre livelli e della formazione superiore conservati e confrontati prima/dopo; nessuna nuova ricerca o modifica dei requisiti nazionali in questa revisione. Fonti ripartite per argomento fra le due pagine; distinzione C&D/tre livelli/ulteriori qualifiche conservata.
+
+Nella pagina iniziale restano l’ancora storica `dopo-il-diploma` e una breve FAQ sul C&D, con collegamento alla nuova pagina. Quest’ultima rimanda al percorso di base, ai Contatti e agli Eventi. Entrambe sono pubbliche, nel menu Corsi e nella ricerca interna. I due HTML qui conservati rispecchiano i testi pubblicati, senza automatismi di sovrascrittura.
