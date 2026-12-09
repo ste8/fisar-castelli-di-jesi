@@ -3,7 +3,7 @@ get_header();
 the_post();
 $is_values_page      = is_page( 'carta-dei-valori' );
 $is_privacy_page     = ! $is_values_page && is_privacy_policy();
-$is_association_page = is_page( array( 'la-fisar', 'la-nostra-delegazione', 'unisciti-a-noi', 'servizi', 'diventare-sommelier' ) );
+$is_association_page = is_page( array( 'la-fisar', 'la-nostra-delegazione', 'unisciti-a-noi', 'convenzioni', 'servizi', 'diventare-sommelier' ) );
 $page_classes        = array( 'standard-page' );
 if ( $is_values_page ) {
 	$page_classes[] = 'values-page';

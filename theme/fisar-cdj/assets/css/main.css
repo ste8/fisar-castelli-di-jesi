@@ -604,15 +604,71 @@ blockquote {
 	color: var(--color-bordeaux);
 }
 
-.button--join {
-	width: 100%;
-	margin-top: 1rem;
+/* Editorial menu class keeps the Soci disclosure distinct on every screen. */
+.primary-nav > ul > .menu-item--members {
+	margin-top: .75rem;
 }
 
-.button__icon {
-	width: 1.15rem;
-	height: 1.15rem;
-	margin-left: .55rem;
+.primary-nav > ul > .menu-item--members > a,
+.primary-nav > ul > .menu-item--members > .submenu-toggle {
+	padding: .7rem 1rem;
+	border: 1px solid var(--color-gold);
+	border-radius: var(--radius-small);
+	background: var(--color-tint);
+	color: var(--color-bordeaux);
+	font-weight: 600;
+	gap: .75rem;
+}
+
+.primary-nav > ul > .menu-item--members > a:hover,
+.primary-nav > ul > .menu-item--members > .submenu-toggle:hover,
+.primary-nav > ul > .menu-item--members > .submenu-toggle[aria-expanded="true"] {
+	background: rgba(185, 170, 84, .16);
+}
+
+/* Membership overview uses the same native destinations as the Soci menu. */
+.home-members {
+	background: var(--color-tint);
+}
+
+.home-members .section-heading > p:last-child {
+	max-width: 46rem;
+}
+
+.home-members__grid {
+	display: grid;
+	gap: 1.25rem;
+}
+
+.home-members__card {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	padding: clamp(1.25rem, 3vw, 2rem);
+	border: 1px solid var(--color-line);
+	border-top: 3px solid var(--color-gold);
+	border-radius: var(--radius-small);
+	background: #fff;
+}
+
+.home-members__card h3 {
+	margin: 0 0 .75rem;
+	font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+.home-members__card p {
+	margin: 0 0 1.25rem;
+	color: var(--color-muted);
+}
+
+.home-members__card .text-link {
+	margin-top: auto;
+}
+
+@media (min-width: 38rem) {
+	.home-members__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
 }
 
 /* Homepage hero */
@@ -4947,10 +5003,13 @@ blockquote {
 		border-bottom-color: var(--color-gold);
 	}
 
-	.button--join {
-		width: auto;
+	.primary-nav > ul > .menu-item--members {
 		margin-top: 0;
-		white-space: nowrap;
+	}
+
+	.primary-nav > ul > .menu-item--members > .sub-menu {
+		right: 0;
+		left: auto;
 	}
 }
 

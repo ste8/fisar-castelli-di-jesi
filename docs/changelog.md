@@ -2,6 +2,14 @@
 
 Solo cambiamenti significativi. Dettagli, prove e versioni precedenti sono nella cronologia Git; il diario pre-pulizia è nel commit `6ec7e27`, al percorso storico `docs/07-development/changelog.md`. Le guide correnti non richiedono di leggere quel diario.
 
+## 9 dicembre 2026 — Soci in evidenza e Servizi nel menu
+
+Tema 1.6.178 pubblicato su Aruba: rimossa la CTA Diventa socio, Soci spostato in fondo al menu e distinto con sfondo chiaro e bordo oro anche su mobile. Sottomenu desktop allineato a destra per rimanere nel viewport. Aggiunta la voce nativa Servizi dopo Corsi; Seguici, Contatti e i due figli di Soci conservati. Collaudo locale a 1120/390/320 px e remoto a 1120/390 px, nessun overflow; CSS pubblico identico alla sorgente, noindex e contenuto principale Home conservati.
+
+## 9 dicembre 2026 — Menu Soci e sezione Home
+
+Tema 1.6.177 pubblicato su Aruba. Nuovo menu Soci con Vantaggi e iscrizione e Convenzioni per i soci; Seguici e Contatti restano al primo livello. Home con due schede dedicate verso le pagine native, visibili solo se pubbliche senza password. Riutilizzata `/unisciti-a-noi/`, con quote conservate; nuova `/convenzioni/`, che distingue locali associati nazionali e accordi locali senza anticipare condizioni non confermate. Verifiche desktop/mobile e anonime superate; contenuti preesistenti della Home invariati salvo versione asset.
+
 ## 8 dicembre 2026 — Griglia uniforme automatica nel Blog
 
 Tema 1.6.176 pubblicato su Aruba: tutte le gallerie degli articoli, nuove ed esistenti, hanno miniature quadrate su tre colonne desktop e due mobile, compresa l’ultima riga. Vale anche senza stile assegnato al blocco e per le gallerie shortcode. Foto intere nell’ingrandimento, ordine e contenuti conservati; nessun risalvataggio degli articoli. Collaudo locale e remoto sul racconto degli Spumanti Italiani, test delle gallerie e confronto anonimo dei contenuti superati.

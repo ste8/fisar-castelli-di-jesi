@@ -136,6 +136,8 @@ $events_link_text = $has_more_events
 		</div>
 	</section>
 
+	<?php get_template_part( 'template-parts/home-members' ); ?>
+
 	<section class="values-banner" aria-labelledby="values-title">
 		<div class="container values-banner__grid">
 			<div class="values-banner__intro">

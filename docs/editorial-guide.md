@@ -212,7 +212,7 @@ I metadati non includono gallerie, file incorporati, shortcode, blocchi dinamici
 
 ## Home e carosello
 
-La Home mostra sezioni generate: Hero → Eventi/Corsi → Blog → Carta dei Valori → Come seguirci → footer. Copy della hero, limiti e indice Valori sono nel tema, non nel normale corpo della pagina. La fascia Valori presenta una frase introduttiva e sette titoli numerati da 1 a 7, senza descrizioni: ogni titolo porta al capitolo corrispondente della Carta tramite la sua ancora. Il pulsante apre il documento completo. Le Quattro Porte e la fascia istituzionale sotto la hero non ci sono.
+La Home mostra sezioni generate: Hero → Eventi/Corsi → Blog → Essere soci FISAR → Carta dei Valori → Come seguirci → footer. Copy della hero, limiti e indice Valori sono nel tema, non nel normale corpo della pagina. La fascia Valori presenta una frase introduttiva e sette titoli numerati da 1 a 7, senza descrizioni: ogni titolo porta al capitolo corrispondente della Carta tramite la sua ancora. Il pulsante apre il documento completo. Le Quattro Porte e la fascia istituzionale sotto la hero non ci sono.
 
 Per la galleria: Pagine → Home “FISAR Castelli di Jesi” → Modifica → Riepilogo del documento → **Galleria**. È la Galleria top-level con classe `hero-collage`, senza link/didascalie. Non è un album separato in Media.
 
@@ -226,19 +226,22 @@ L’[archivio fotografico](../assets/photography/sito-home/README.md) conserva t
 
 ## Pagine associative, menu e contatti
 
-Menu principale: Chi siamo, Eventi, Corsi, Blog, Seguici, Contatti; CTA **Diventa socio**. Nel sottomenu: La FISAR, La nostra delegazione, Consiglio e incarichi, Carta dei Valori, Statuto, Diventa socio. Conservare URL e ancore dei menu, anche cambiando titoli visibili.
+Menu principale: Chi siamo, Eventi, Corsi, **Servizi**, Blog, Seguici, Contatti, **Soci**. Soci è l’ultima voce, evidenziata su desktop e mobile con sfondo chiaro e bordo oro tramite la classe nativa `menu-item--members`; nessun pulsante Diventa socio separato. Chi siamo contiene La FISAR, La nostra delegazione, Consiglio e incarichi, Carta dei Valori e Statuto. Soci contiene **Vantaggi e iscrizione** e **Convenzioni per i soci**, in questo ordine. Menu gestiti nativamente da Aspetto → Menu; conservare URL e ancore anche cambiando titoli visibili.
 
 | Pagina | URL / contratto da conservare |
 |---|---|
 | La FISAR | `/la-fisar/`; testo nazionale distinto dalla delegazione locale |
 | La nostra delegazione | `/la-nostra-delegazione/`; classi `delegation-*`, sezioni `valori`, `consiglio`, `incarichi`, `squadra`, `statuto`, `storia` |
 | Carta dei Valori | `/carta-dei-valori/`; primo Paragrafo `values-scope-note` per la nota locale, payoff `lead` nel corpo |
-| Diventa socio | `/unisciti-a-noi/`; vantaggi, quote e modalità di adesione da ricontrollare ai rinnovi |
+| Vantaggi e iscrizione | `/unisciti-a-noi/`; pagina unica per vantaggi, quote, adesione e rinnovo; informazioni da ricontrollare ai rinnovi |
+| Convenzioni per i soci | `/convenzioni/`; elenco nazionale dei locali associati distinto dagli accordi locali della Delegazione |
 | Seguici | `/seguici/`; canali/modulo condivisi con Home, ancora `newsletter-page` |
 | Servizi sommelier | `/servizi/`; pagina nativa a blocchi, contatto tramite `/contatti/#servizi` |
 | Diventare sommelier | `/diventare-sommelier/`; pubblica su Aruba, collegata da La FISAR e trovabile nella ricerca interna; tre livelli, esame e formazione superiore; corsi attivi e Contatti come destinazioni operative |
 | Contatti | `/contatti/`; introduzione editoriale, dati comuni generati dal plugin, ancora `servizi` per il Responsabile Servizi |
 | Privacy | Pagina scelta nelle impostazioni Privacy; conservare `navigazione-e-cookie` |
+
+La sezione Home **Essere soci FISAR** presenta due schede verso queste pagine native. Mostra solo destinazioni pubbliche senza password; i testi brevi delle schede sono nel componente del tema `template-parts/home-members.php`. Le pagine restano modificabili da Pagine. In Convenzioni conservare il link all’elenco nazionale `https://www.fisar.org/locali-associati/`; pubblicare nomi, sconti e condizioni locali solo dopo conferma. In attesa dei dettagli, la sezione locale invita a contattare la Delegazione.
 
 Nella Delegazione la storia è ultima, per distinguere i fondatori dal direttivo attuale; nota introduttiva sul 2010. Il documento storico del 2010 non è lo statuto vigente. Nel riquadro Statuto usare `/statuto/`, alias al documento Drive fornito: non è un download diretto. Incarichi non elettivi distinti dal Consiglio; Eventi dopo Organizzazione Corsi e Didattica.
 
@@ -248,7 +251,7 @@ Footer unico bianco. Dati/recapiti ufficiali, SDI e RUNTS provengono da `fisar_c
 
 La pagina **Servizi sommelier** si modifica da Pagine: presentazione con foto, attività (incluse feste, sagre ed eventi aziendali), tre passaggi organizzativi, racconti e invito al contatto. Conservare le classi dei gruppi `services-*` e dei pulsanti `services-button` per il layout. I tre racconti di Staffolo, Slow Wine Fair e Merano sono una selezione manuale di blocchi nativi, non un elenco automatico; mantenere fonti e crediti delle immagini, incluso Michele Purin per Slow Wine Fair. Il collegamento al Blog filtrato per Servizi apre gli altri articoli. Non aggiungere prezzi, disponibilità o dotazioni non concordati.
 
-I pulsanti Servizi rimandano a `/contatti/#servizi`: nome ed email del responsabile sono centralizzati nelle chiavi `services_name` e `services_email` della configurazione comune del plugin. Non copiarli nel corpo della pagina Servizi. La pagina Servizi è temporaneamente raggiungibile solo dal suo URL durante la revisione: nessuna voce nei menu principale/footer né richiamo Home. Il componente Home è conservato ma non incluso nel template; quando sarà riattivato usa la copertina della pagina pubblica senza password. Il riquadro del responsabile in Contatti resta disponibile e non contiene link alla pagina Servizi.
+I pulsanti Servizi rimandano a `/contatti/#servizi`: nome ed email del responsabile sono centralizzati nelle chiavi `services_name` e `services_email` della configurazione comune del plugin. Non copiarli nel corpo della pagina Servizi. Dal 9 dicembre 2026 la pagina Servizi è collegata nel menu principale dopo Corsi con l’etichetta **Servizi**; resta senza voce nel footer o richiamo Home. Il componente Home è conservato ma non incluso nel template; quando sarà riattivato usa la copertina della pagina pubblica senza password. Il riquadro del responsabile in Contatti resta disponibile e non contiene link alla pagina Servizi.
 
 La pagina **Diventare sommelier**, pubblicata su Aruba, orienta fra i tre livelli, la qualifica finale e la formazione superiore. Il C&D è propedeutico e successivo alla qualifica: non è un quarto livello né conferisce automaticamente le ulteriori qualifiche. Conservare la distinzione fra formazione base organizzata dalle Delegazioni e percorsi/sessioni superiori nazionali. Requisiti specifici, date e costi vanno verificati sulle singole edizioni e sulle fonti correnti, non dedotti dal testo introduttivo. Le [fonti e le revisioni](sources/percorso-sommelier-fonti.md) documentano le verifiche. Gruppi `training-*`, livelli in un vero elenco ordinato, domande e fonti in Dettagli nativi; testo modificabile da Pagine. Dal 5 dicembre 2026 il collegamento in La FISAR rimanda a questa pagina, che è inclusa anche nella ricerca interna. Nessuna nuova voce nei menu o richiamo da Home e archivio Corsi. Date, quote, materiali e iscrizioni restano nelle schede delle singole edizioni; per la prosecuzione da un livello già frequentato e per corsi non ancora in calendario si rimanda ai contatti della Delegazione.
 
