@@ -4437,6 +4437,11 @@ blockquote {
 	list-style: none;
 }
 
+.training-page .training-levels--detailed {
+	max-width: 56rem;
+	gap: 2rem;
+}
+
 .training-page .training-levels > li {
 	display: flex;
 	min-width: 0;
@@ -4578,7 +4583,7 @@ blockquote {
 		gap: 3rem;
 	}
 
-	.training-page .training-levels {
+	.training-page .training-levels:not(.training-levels--detailed) {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
 }
