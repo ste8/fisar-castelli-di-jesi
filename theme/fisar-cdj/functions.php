@@ -4,7 +4,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'FISAR_CDJ_THEME_VERSION', '1.6.186' );
+define( 'FISAR_CDJ_THEME_VERSION', '1.6.187' );
 
 require_once __DIR__ . '/inc/social-metadata.php';
 require_once __DIR__ . '/inc/training-journey.php';
@@ -233,6 +233,7 @@ add_filter( 'excerpt_more', 'fisar_cdj_theme_excerpt_more' );
 function fisar_cdj_theme_icon( string $name, string $class = '' ): string {
 	$icons = array(
 		'search'    => '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/>',
+		'tag'       => '<path d="M3 3h8l10 10-8 8L3 11V3Z"/><circle cx="7.5" cy="7.5" r="1.25"/>',
 		'whatsapp' => '<path d="M20.5 11.8a8.3 8.3 0 0 1-12.3 7.3L3.5 20.5l1.4-4.6A8.3 8.3 0 1 1 20.5 11.8Z"/><path d="M8.2 7.8c.2-.5.4-.5.8-.5h.5l1 2.3-.8 1c.8 1.7 2 2.8 3.7 3.6l1-.9 2.3 1.1v.5c0 .5-.1.8-.5 1.1-.6.5-1.5.7-2.3.5-3.7-1-6.5-3.8-7.4-7.4-.2-.5.2-1 .7-1.3Z"/>',
 		'instagram' => '<rect x="3.5" y="3.5" width="17" height="17" rx="4"/><circle cx="12" cy="12" r="4"/><circle cx="17.4" cy="6.7" r=".8" class="icon__fill"/>',
 		'facebook'  => '<path d="M13.7 20.5v-7.7h2.7l.4-3h-3.1V8c0-.9.3-1.5 1.6-1.5H17V3.8c-.8-.1-1.6-.2-2.4-.2-2.4 0-4.1 1.5-4.1 4.2v2H7.8v3h2.7v7.7"/>',

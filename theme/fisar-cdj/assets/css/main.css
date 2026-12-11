@@ -2853,10 +2853,19 @@ blockquote {
 }
 
 .course-offer strong {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: .3em;
 	font-size: 1.25rem;
 	font-weight: 700;
 	letter-spacing: .04em;
 	text-transform: uppercase;
+}
+
+.course-offer .site-icon {
+	width: 1.1em;
+	height: 1.1em;
 }
 
 .course-promotion {
