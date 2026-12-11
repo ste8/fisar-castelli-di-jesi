@@ -17,6 +17,9 @@ if ( $structured && '' === trim( $venue ) ) {
 	$place = '';
 }
 $active    = function_exists( 'fisar_cdj_is_course_active' ) && fisar_cdj_is_course_active( $course_id );
+$started   = $active && '' !== $start && $start <= fisar_cdj_today();
+$status_label = $active ? ( $started ? 'Già iniziato' : 'In programma' ) : 'In archivio';
+$status_class = $active ? ( $started ? 'status--started' : 'status--upcoming' ) : 'status--past';
 $details = fisar_cdj_get_course_registration_details( $course_id );
 $offer = fisar_cdj_get_course_offer( $course_id );
 ?>
@@ -29,12 +32,17 @@ $offer = fisar_cdj_get_course_offer( $course_id );
 		<?php get_template_part( 'template-parts/course-offer', null, array( 'offer' => $offer ) ); ?>
 	</div>
 	<div class="course-card__body">
-		<div class="course-card__meta<?php echo $structured ? ' course-card__meta--structured' : ''; ?>">
-			<?php if ( ! $structured && '' !== $level ) : ?><span class="eyebrow"><?php echo esc_html( $level ); ?>° livello</span><?php endif; ?>
-			<span class="status <?php echo $active ? 'status--active' : 'status--past'; ?>"><?php echo $active ? 'Attivo' : 'In archivio'; ?></span>
+		<?php if ( $is_home_card || ( ! $structured && '' !== $level ) ) : ?>
+		<div class="course-card__meta">
+			<?php if ( '' !== $level ) : ?><span class="eyebrow"><?php echo esc_html( $level ); ?>° livello</span><?php endif; ?>
+			<?php if ( $is_home_card ) : ?><span class="status <?php echo esc_attr( $status_class ); ?>"><?php echo esc_html( $status_label ); ?></span><?php endif; ?>
 		</div>
+		<?php endif; ?>
 		<?php if ( 'closed' === $details['status'] ) : ?><p class="event-card__booking-status"><?php echo esc_html( $details['status_notice'] ); ?></p><?php endif; ?>
-		<h3 class="course-card__title<?php echo $structured ? ' course-card__title--intro' : ''; ?>"><a href="<?php the_permalink(); ?>"<?php if ( $structured ) : ?> aria-label="<?php echo esc_attr( $card_title ); ?>"<?php endif; ?>><?php echo esc_html( $structured ? $identity['name'] : $card_title ); ?></a></h3>
+		<div class="course-card__heading<?php echo $structured ? ' course-card__heading--structured' : ''; ?>">
+			<h3 class="course-card__title<?php echo $structured ? ' course-card__title--intro' : ''; ?>"><a href="<?php the_permalink(); ?>"<?php if ( $structured ) : ?> aria-label="<?php echo esc_attr( $card_title ); ?>"<?php endif; ?>><?php echo esc_html( $structured ? $identity['name'] : $card_title ); ?></a></h3>
+			<?php if ( ! $is_home_card ) : ?><span class="status <?php echo esc_attr( $status_class ); ?>"><?php echo esc_html( $status_label ); ?></span><?php endif; ?>
+		</div>
 		<?php if ( $structured && ( $identity['level'] || $identity['city'] ) ) : ?>
 			<p class="course-card__identity">
 				<?php if ( $identity['level'] ) : ?><strong class="course-card__level"><?php echo esc_html( $identity['level'] ); ?></strong><?php endif; ?>

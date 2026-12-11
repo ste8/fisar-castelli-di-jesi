@@ -42,6 +42,8 @@ Date canoniche `YYYY-MM-DD`, confrontate nel fuso WordPress (`Europe/Rome`). Le 
 |---|---|
 | Evento concluso | Ultima giornata valida non vuota e precedente a oggi; i template non propongono una prenotazione operativa |
 | Corso attivo | Non annullato né archiviato esplicitamente, con data fine non vuota e maggiore o uguale a oggi; distinto dalle iscrizioni disponibili |
+| Ordine dei corsi attivi | Prima gli inizi futuri, poi i corsi già iniziati; data di partenza crescente in ciascun gruppo, ID crescente a parità di data. Ordinamento SQL prima del limite della home, senza join aggiuntivi |
+| Etichetta del corso | In programma prima della data iniziale, Già iniziato dal giorno di partenza incluso, In archivio per gli storici. Non cambia disponibilità, quote o promozioni |
 | Corso annullato | Meta `_fisar_course_cancelled`; incluso nei Corsi passati con dicitura In archivio, iscrizioni/offerte chiuse; dati conservati |
 | Termine tassativo | Data valida inclusa: chiusura dal giorno successivo. Per gli Eventi richiede anche `Iscrizione richiesta` |
 | Termine flessibile | Non chiude automaticamente; avviso sulla disponibilità non garantita |

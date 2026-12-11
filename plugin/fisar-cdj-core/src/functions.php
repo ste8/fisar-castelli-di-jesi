@@ -190,6 +190,7 @@ function fisar_cdj_get_active_courses( int $limit = -1 ): WP_Query {
 			'post_type'      => Fisar_CDJ_Post_Types::COURSE,
 			'post_status'    => 'publish',
 			'posts_per_page' => $limit,
+			'fisar_cdj_active_courses' => true,
 			'meta_key'       => '_fisar_course_start_date',
 			'orderby'        => 'meta_value',
 			'order'          => 'ASC',
@@ -224,6 +225,22 @@ function fisar_cdj_get_past_courses( int $limit = -1, int $page = 1, array $filt
 		), $filters )
 	);
 }
+
+/** Promote future courses before LIMIT, reusing the existing start-date join. */
+function fisar_cdj_active_courses_orderby( string $orderby, WP_Query $query ): string {
+	if ( ! $query->get( 'fisar_cdj_active_courses' ) || Fisar_CDJ_Post_Types::COURSE !== $query->get( 'post_type' ) || 'none' === $query->get( 'orderby' ) ) {
+		return $orderby;
+	}
+	global $wpdb;
+	foreach ( $query->meta_query->get_clauses() as $clause ) {
+		if ( '_fisar_course_start_date' === $clause['key'] ) {
+			$start = $clause['alias'] . '.meta_value';
+			return $wpdb->prepare( "CASE WHEN {$start} > %s THEN 0 ELSE 1 END ASC, {$start} ASC, {$wpdb->posts}.ID ASC", fisar_cdj_today() );
+		}
+	}
+	return $orderby;
+}
+add_filter( 'posts_orderby', 'fisar_cdj_active_courses_orderby', 10, 2 );
 
 /** Scoped ordering also includes courses whose exact start/end dates are unknown. */
 function fisar_cdj_course_archive_orderby( string $orderby, WP_Query $query ): string {

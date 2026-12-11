@@ -42,6 +42,8 @@ Il tag Docker non aggiorna da solo il core nel volume persistente. Per aggiornar
 
 ## Verifiche proporzionate
 
+`tests/course-display.test.php` verifica l’ordine futuri/prima dell’inizio e già iniziati prima del limite della Home, parità di data, giorno iniziale incluso, esclusioni e tag dei due contesti. Eseguirlo con WP-CLI locale, variabile `WP_ENVIRONMENT_TYPE=local` e directory `tests` montata in `/tmp/fisar-tests`; l’argomento facoltativo `fixtures` conserva soltanto i corsi creati per il controllo grafico, da rimuovere poi usando gli ID stampati. Nessuna esecuzione su Aruba.
+
 ```sh
 git diff --check
 node tests/hero-collage.test.cjs

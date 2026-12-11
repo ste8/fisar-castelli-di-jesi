@@ -3653,12 +3653,60 @@ blockquote {
 	gap: .35rem;
 }
 
+.course-grid--home .course-card__meta .status {
+	margin-inline-start: auto;
+}
+
 .course-grid--home .course-card__dates {
 	font-size: .875rem;
 }
 
-.course-card__meta--structured {
-	justify-content: flex-end;
+.course-card__heading {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: .5rem .75rem;
+	margin-bottom: .8rem;
+}
+
+.course-card .course-card__heading .course-card__title {
+	flex: 1 1 10rem;
+	min-width: 0;
+	width: auto;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.course-card__heading .status {
+	flex: 0 0 auto;
+	white-space: nowrap;
+}
+
+.courses-archive .course-card__heading {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	width: 100%;
+}
+
+.courses-archive .course-card__heading:not(.course-card__heading--structured) {
+	padding-bottom: .65rem;
+	border-bottom: 1px solid color-mix(in srgb, var(--color-gold) 40%, transparent);
+}
+
+.course-card .status--upcoming {
+	color: #28603b;
+	background: #eaf4ed;
+}
+
+.course-card .status--started {
+	color: #78551b;
+	background: #f7f0e2;
+}
+
+.course-card .status--past {
+	background: #f1eff2;
 }
 
 .courses-archive .course-card__identity {

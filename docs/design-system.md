@@ -65,6 +65,8 @@ Locandine Eventi/Corsi quadrate su bianco, immagine intera; immagini Blog quadra
 
 Card compatte Home senza abstract Eventi/Corsi; archivi con descrizioni previste. Titoli e link accessibili completi: “Dettagli evento”, “Dettagli corso”, “Leggi l’articolo” con suffisso `.screen-reader-text` del titolo. Titoli non troncati per mantenere artificialmente card uguali.
 
+Corsi: in Home e archivio i futuri precedono quelli già iniziati, con date crescenti dentro i due gruppi. Le etichette sono **In programma** (verde su fondo verde tenue), **Già iniziato** (ambrato su fondo caldo tenue) e **In archivio** (grigio su fondo neutro). Nell’archivio il tag condivide la riga del titolo, anche su telefono: titolo libero di andare a capo, nessuna riga vuota riservata allo stato. In Home resta accanto al livello nel riepilogo superiore. In entrambe le viste è allineato al bordo destro del contenuto della card, anche quando il riepilogo Home va a capo su schermi stretti. Sold-out e offerta restano fasce separate sotto l’immagine, perché descrivono disponibilità e promozione.
+
 Date/orari/luogo leggibili: Accoglienza, Inizio ed eventuale Fine sulla stessa riga quando possibile, wrapping naturale ai forti ingrandimenti. Etichette principali maiuscole coerenti, nome sede distinto dall’indirizzo; ibrido indicato sopra il luogo, Online evidente. Scadenza con “Prenotazioni entro” e data di pari rilievo, nota dentro il box.
 
 Un solo pannello finale di iscrizione/contatto, quote vicine ai canali, scorciatoia nel riepilogo iniziale. Fasce sold-out sotto la locandina, non sopra. Offerta Corsi con cornice e fondo gialli, scadenza facoltativa, senza cambiare prezzi o logiche del plugin.
