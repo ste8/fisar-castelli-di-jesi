@@ -33,7 +33,7 @@ tests/                  test automatici
 
 Soluzioni WordPress native, senza page builder o framework frontend. La logica del plugin non va duplicata nel tema.
 
-L’[anteprima Aruba](https://www.fisarcastellidijesi.it/anteprima/) è la **fonte principale dei contenuti**: non sovrascriverne il database con quello locale. È accessibile senza password frontend e impostata noindex, non privata; l’admin richiede login. Un aggiornamento del codice non deve alterare pagine, media o menu.
+Il [sito in produzione su Aruba](https://www.fisarcastellidijesi.it/) è la **fonte principale dei contenuti**: non sovrascriverne il database con quello locale. Dal 10 dicembre 2026 l’installazione è nella root; i vecchi indirizzi `/anteprima/` reindirizzano al sito definitivo e non identificano più uno staging separato. L’[admin](https://www.fisarcastellidijesi.it/wp-admin/) richiede login. Un aggiornamento del codice non deve alterare pagine, media o menu; preservare bozze e contenuti non elencati.
 
 I frammenti in `plugin/fisar-cdj-core/content/` servono al seed, non sincronizzano il sito pubblicato. Anche le [sorgenti testuali](docs/sources/README.md) sono distinte dai contenuti WordPress.
 

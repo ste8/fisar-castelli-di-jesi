@@ -2,7 +2,7 @@
 
 ## Dove modificare
 
-Lavorare nell’[admin Aruba](https://www.fisarcastellidijesi.it/anteprima/wp-admin/) per i contenuti destinati al sito. Il [locale](http://localhost:8090/wp-admin/) è separato: modificare una pagina lì non aggiorna Aruba. Tema e plugin generano parte della presentazione; non tutto quello che si vede è testo della pagina nell’editor.
+Lavorare nell’[admin Aruba in produzione](https://www.fisarcastellidijesi.it/wp-admin/) per i contenuti destinati al sito. Dal 10 dicembre 2026 `/anteprima/` reindirizza al sito definitivo e non è più uno staging separato. Il [locale](http://localhost:8090/wp-admin/) è separato: modificare una pagina lì non aggiorna Aruba. Tema e plugin generano parte della presentazione; non tutto quello che si vede è testo della pagina nell’editor.
 
 | Contenuto | Punto di gestione |
 |---|---|

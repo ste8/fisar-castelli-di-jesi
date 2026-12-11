@@ -8,9 +8,23 @@ Gli aggiornamenti dei soli contenuti — testi, pagine, eventi, corsi, articoli,
 
 ## Ambiente attuale e confini
 
-Anteprima: [www.fisarcastellidijesi.it/anteprima/](https://www.fisarcastellidijesi.it/anteprima/), WordPress indipendente nella sottocartella Linux con database dedicato. Frontend senza password, admin con login; noindex sia HTTP sia meta. Conoscere l’URL non rende i contenuti privati.
+Produzione dal **10 dicembre 2026**: [www.fisarcastellidijesi.it](https://www.fisarcastellidijesi.it/), WordPress nella root Linux con il database aggiornato proveniente dall’anteprima. Frontend pubblico e indicizzabile; [admin](https://www.fisarcastellidijesi.it/wp-admin/) con login. I vecchi indirizzi `/anteprima/` reindirizzano con 301 al percorso equivalente nella root: **non esiste più uno staging separato** a quell’indirizzo. I contenuti non elencati mantengono il proprio `noindex`; le bozze non sono pubbliche.
 
-**Aruba è la fonte principale dei contenuti dal trasferimento iniziale. Non importare più il database locale per un aggiornamento di codice.** Editor, gallerie, menu e configurazione del database devono essere preservati. Root pubblica precedente, DNS, email e impostazioni PHP globali non sono parte di un normale aggiornamento dell’anteprima.
+**Aruba è la fonte principale dei contenuti dal trasferimento iniziale. Non importare più il database locale per un aggiornamento di codice.** Editor, gallerie, menu, visibilità e configurazione del database devono essere preservati. DNS, email, copie di ripristino e impostazioni PHP globali non sono parte di un normale aggiornamento del codice. Le annotazioni di rilascio precedenti al lancio descrivono l’ambiente storico `/anteprima/`.
+
+## Passaggio in produzione del 10 dicembre 2026
+
+Trasferiti nella root i file dell’installazione Aruba aggiornata, conservando il suo database, senza seed né import locale. Prima del passaggio esportati nativamente i due database completi in SQL; file del vecchio sito spostati in una cartella di ripristino protetta con `Require all denied`, verificata con HTTP 403. Non sono stati eliminati. Il vecchio database è conservato separatamente. SQL, verifiche e dettagli dei percorsi sono nella cartella privata `.local-deployment/release/production-2026-12-10/`, esclusa da Git. Nessun aggiornamento del tema o del Core FISAR durante il trasferimento.
+
+URL nei contenuti, metadati e menu aggiornati con **Better Search Replace 1.4.11**, dalla directory WordPress: simulazione e poi 757 celle modificate nelle 11 tabelle diverse da `wp_options`, con gestione della serializzazione e GUID esclusi. Le due opzioni `home` e `siteurl` aggiornate nativamente nelle Impostazioni generali. Plugin di migrazione disattivato al termine. Regole `.htaccess` della root adattate ai permalink definitivi, protezione di configurazioni/dump/archivi/log conservata; 301 da `/anteprima/*` e dalle precedenti categorie Corsi/Eventi ai rispettivi archivi.
+
+Rimosso il blocco generale all’indicizzazione soltanto dopo la verifica della root. **WP Super Cache 3.1.5** riattivato con percorsi della produzione, metodo Semplice, durata 300 secondi, esclusione di utenti autenticati e parametri GET, ricostruzione obsoleta disabilitata e svuotamento globale al salvataggio conservati. Cache precedente svuotata; test HTTPS superato con timestamp coincidenti e pagine anonime effettivamente servite dalla cache. Cron WordPress riabilitato; aggiornamenti automatici del core limitati alle versioni minori. Plugin inattivi non aggiornati o rimossi come effetto del lancio.
+
+Collaudo: home, archivi, pagine associative, racconto con sette foto e dettagli dei due corsi HTTP 200; link dell’anteprima 301; quattro pagine in revisione 404; copia protetta 403. Nessun riferimento `/anteprima/` nei collegamenti e negli asset delle pagine controllate. Corso 4140 ancora pubblico ma **non elencato**, con `noindex`, escluso da archivio, raccolta REST e sitemap; pagine 3926/4127/3909/4116 ancora in bozza. Canonical dei dettagli, robots.txt e sitemap puntano alla root; sitemap senza bozze o corso non elencato. Galleria PhotoSwipe aperta al primo clic, nessuna immagine mancante o errore console nella pagina provata. Salute del sito: **Buono**, nessun errore critico; restano i suggerimenti ordinari su aggiornamento WordPress, plugin inattivi e tema predefinito.
+
+I vecchi articoli del sito precedente non hanno tutti una corrispondenza nel nuovo. Il lancio non li ha ripubblicati né ha inventato redirect verso contenuti differenti: originali, media e SQL restano nella copia protetta per un eventuale recupero editoriale.
+
+Per un eventuale ritorno al vecchio sito, conservare prima lo stato corrente della produzione e spostarne i file in una copia protetta, poi riposizionare i file precedenti con il loro `wp-config.php` e `.htaccess`. Non serve sovrascrivere il database del nuovo sito con quello vecchio. Se si riporta la nuova installazione sotto un altro percorso, riallineare i suoi URL con strumenti compatibili con la serializzazione. Procedura di ripristino completa non eseguita durante il lancio; non eliminare le copie né importare SQL senza valutare le modifiche successive.
 
 Rilascio del 6 novembre 2026: plugin Core 1.3.40 e tema 1.6.108, metadati dei racconti nel Blog, collegamento inverso automatico dagli Eventi e rimandi Facebook/Instagram. Aggiornamento nativo dei soli componenti, nessun import DB o migrazione dei contenuti. Versioni attive, galleria/ingrandimento, CTA automatica e noindex verificati; contenuti preesistenti preservati nel confronto WXR. Core remoto osservato 7.1.3; PHP remoto osservato in precedenza 8.5/MySQL 8, distinto da PHP 8.3/MariaDB locale. Ricontrollare l’ambiente prima di un rilascio; non chiedere password in chat né salvarle nella documentazione.
 
@@ -130,7 +144,7 @@ Rifinitura del 21 novembre 2026: solo Core **1.3.63**, diciture condivise sito/W
 
 ## Prima di aggiornare
 
-1. Verificare branch/worktree, differenza da distribuire, versione remota e ambiente `/anteprima/` corretto.
+1. Verificare branch/worktree, differenza da distribuire, versione remota e ambiente corretto: attualmente **produzione nella root**, non `/anteprima/`.
 2. Fare backup recuperabile e definire il rollback. Per codice: versione precedente del tema/plugin e dati eventualmente coinvolti. Per operazioni sul DB: backup SQL e media/config necessari, non solo WXR.
 3. Collaudare il cambiamento in locale; verificare che il pacchetto non includa configurazione Docker, `.env`, `wp-config`, credenziali, SQL, log, backup o sorgenti fotografiche non selezionate.
 4. Distinguere rilasci di codice da aggiornamenti editoriali: registrare qui soltanto il rilascio tecnico. Per la gestione di testi, immagini e schede usare la [guida editoriale](editorial-guide.md).
@@ -141,14 +155,14 @@ Tema/plugin installabili sono le sottocartelle omonime, non l’intero repositor
 
 Su Aruba è già stato usato l’aggiornamento nativo **Aspetto → Temi → Aggiungi tema → Carica tema**, con confronto della versione e sostituzione del tema installato. Preservare nome della cartella e opzioni del sito. Distribuire il plugin solo se coinvolto; mai attivare un reimport demo come effetto collaterale.
 
-Alternativa: File Manager Aruba o FTPS sullo spazio Linux. Host usato `ftplnx.fisarcastellidijesi.it`, porta 21, TLS esplicito; un eventuale filtro IP richiede autorizzazione dell’IP corretto. Non disabilitare TLS o aggirare avvisi del certificato per risolvere un errore. Non salvare credenziali nel repository. Intervenire soltanto sulla directory verificata dell’anteprima; un ZIP remoto temporaneo deve rimanere non accessibile dal web e la pulizia non deve coinvolgere backup o file pubblici.
+Alternativa: File Manager Aruba o FTPS sullo spazio Linux. Host usato `ftplnx.fisarcastellidijesi.it`, porta 21, TLS esplicito; un eventuale filtro IP richiede autorizzazione dell’IP corretto. Non disabilitare TLS o aggirare avvisi del certificato per risolvere un errore. Non salvare credenziali nel repository. Intervenire soltanto sul componente e sulla directory verificati nella produzione; un ZIP remoto temporaneo deve rimanere non accessibile dal web e la pulizia non deve coinvolgere copie di ripristino o altri file pubblici.
 
 Non caricare il file `docker/compose.yaml`, la configurazione locale o il DB locale. La configurazione Aruba resta propria; preservare `.htaccess` e le protezioni per config/archivi/dump/log. Non aggiungere endpoint amministrativi temporanei pubblici per facilitare un deploy.
 
 ## Collaudo e rollback
 
 - HTTP 200 su Home, archivi/dettagli interessati e asset; nessun URL localhost nel frontend remoto.
-- Noindex meta/HTTP conservati finché si tratta di anteprima; admin protetto dal login, config e backup non accessibili.
+- Produzione indicizzabile, con `noindex` conservato sui contenuti non elencati; admin protetto dal login, config e backup non accessibili. Qualsiasi futuro staging separato deve avere il proprio blocco meta/HTTP all’indicizzazione.
 - Desktop/tablet/mobile, soglia 1023/1024 della hero, overflow, immagini/font, tastiera/focus, pausa/movimento ridotto; console senza nuovi errori.
 - Se il rilascio modifica l’editor o i metadati, verificare salvataggio e riapertura preservando i dati esistenti. Nessun invio reale di newsletter/iscrizione solo per fare uno smoke test.
 - Confrontare i dati da preservare e la root pubblica quando pertinente; non assumere che un messaggio di upload equivalga al rilascio riuscito.
@@ -175,7 +189,9 @@ Solo percorsi relativi alla cartella privata ignorata `.local-deployment/`; ness
 
 I pacchetti di trasferimento iniziale e la copia DB di build del 22 ottobre **non sono la fonte editoriale e non vanno reimportati**. Le vecchie impronte e i resoconti dettagliati di migrazione sono recuperabili in Git prima della pulizia documentale (`6ec7e27`). Verificare esistenza/integrità delle copie prima di usarle; non trattare un vecchio backup come attuale.
 
-## Checklist per il lancio definitivo
+## Checklist per un cambio futuro di ambiente
+
+Il lancio del 10 dicembre 2026 è documentato sopra. Questa checklist resta valida per eventuali migrazioni successive.
 
 - Confermare pubblicazione, URL finali e gestione del vecchio sito; l’eventuale pagina “lavori in corso” richiede una scelta esplicita.
 - Backup aggiornati e percorso di rollback, finestre di modifica concordate.
